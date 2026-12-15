@@ -1,6 +1,7 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = ["live_api: tests making live HTTP requests to Open-Meteo APIs"]
 
 [tool.ruff]
 target-version = "py312"

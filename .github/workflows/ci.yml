@@ -19,33 +19,48 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
-      - name: Install dependencies
+      - name: Install runtime & dbt dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip install -r requirements-dbt.txt
 
       - name: 3. Linting (Ruff)
         run: ruff check ingestion storage warehouse analytics orchestration monitoring api scripts tests
 
       - name: 4. Formatting Verification (Ruff Format)
-        run: ruff format --check ingestion storage warehouse analytics orchestration monitoring api
+        run: ruff format --check ingestion storage warehouse analytics orchestration monitoring api scripts tests
 
-      - name: 5. Unit Tests
-        run: pytest tests/unit -v --junitxml=test-results/unit.xml
+      - name: 5. Unit & Legacy V1 Offline Tests
+        run: |
+          pytest tests/unit -v --junitxml=test-results/unit.xml
+          pytest tests/test_*.py -v -m "not live_api" --junitxml=test-results/v1_regression.xml
 
       - name: 6. Integration Tests
         run: pytest tests/integration -v --junitxml=test-results/integration.xml
 
-      - name: 7. Data Quality Tests
-        run: pytest tests/data_quality -v --junitxml=test-results/data_quality.xml
+      - name: 7. Data Quality & End-to-End Tests
+        run: |
+          pytest tests/data_quality -v --junitxml=test-results/data_quality.xml
+          pytest tests/end_to_end -v --junitxml=test-results/end_to_end.xml
 
-      - name: 8. Docker Build Validation
+      - name: 8. dbt Parse & Docker Compose Config Validation
+        env:
+          POSTGRES_PASSWORD: ci_dummy_validation_pw
+        run: |
+          mkdir -p ~/.dbt
+          cp dbt_project/profiles.yml.example ~/.dbt/profiles.yml
+          cd dbt_project && dbt parse --profiles-dir ~/.dbt
+          cd ..
+          docker compose config -q
+
+      - name: 9. Docker Build Validation
         run: docker build -t weather-intelligence-platform:ci .
 
-      - name: 9. Security Scan (Bandit)
-        run: bandit -r ingestion storage warehouse analytics orchestration monitoring api -ll
+      - name: 10. Security Scan (Bandit)
+        run: bandit -r ingestion storage warehouse analytics orchestration monitoring api scripts -ll
 
-      - name: 10. Upload Test Reports
+      - name: 11. Upload Test Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:

@@ -52,6 +52,9 @@ class PlatformConfig:
     sqlite_fallback_path: Path
     schedule_interval_minutes: int
     log_file_path: Path
+    api_key: str = ""
+    cors_origins: tuple[str, ...] = ("http://localhost:8000", "http://127.0.0.1:8000")
+    rate_limit_per_minute: int = 120
 
 
 def _resolve_path(raw: str) -> Path:
@@ -109,6 +112,13 @@ def load_platform_config() -> PlatformConfig:
         ),
         schedule_interval_minutes=int(os.getenv("INGEST_INTERVAL_MINUTES", orch.get("schedule_interval_minutes", 15))),
         log_file_path=_resolve_path(os.getenv("V2_LOG_FILE_PATH", "docs/platform_pipeline.log")),
+        api_key=os.getenv("API_KEY", "").strip(),
+        cors_origins=tuple(
+            origin.strip()
+            for origin in os.getenv("CORS_ORIGINS", "http://localhost:8000,http://127.0.0.1:8000").split(",")
+            if origin.strip()
+        ),
+        rate_limit_per_minute=int(os.getenv("API_RATE_LIMIT_PER_MINUTE", "120")),
     )
 
 

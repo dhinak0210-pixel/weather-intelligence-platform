@@ -20,6 +20,11 @@ DATABASE_URL="postgresql+psycopg2://weather_app:weather_dev_pass@localhost:5433/
 
 If PostgreSQL is unreachable, `api.routes.environmental.get_warehouse()` and `/health` automatically fall back to the local SQLite analytical mirror (`cfg.sqlite_fallback_path`). If neither backend is healthy, routes return `HTTP 503 Analytical warehouse unavailable`.
 
+### Security & Perimeter Controls
+- **Authentication:** Set `API_KEY` in `.env` to require `X-API-Key: <key>` on all `/api/v1/*` endpoints (returns `401 Unauthorized` when missing or mismatched). `GET /health` remains unauthenticated for container/load-balancer probes.
+- **CORS:** Restricted via `CORSMiddleware` to configured origins in `CORS_ORIGINS` (default `http://localhost:8000,http://127.0.0.1:8000`, `GET` only).
+- **Rate Limiting:** Sliding 60-second per-IP window (`API_RATE_LIMIT_PER_MINUTE`, default `120`) returning `429 Too Many Requests` (`Retry-After: 60`) when exceeded.
+
 ---
 
 ## 2. Endpoint Reference

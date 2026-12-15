@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "16190253d9b7468c9eeb",
+  "name": "009f51681da9461bb639",
   "position": {
-    "x": 972,
+    "x": 32,
     "y": 664,
     "z": 5000,
     "width": 916,
@@ -20,14 +20,56 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "v2_environmental_risk_metrics"
+                      "Entity": "v2_dim_city"
                     }
                   },
                   "Property": "city"
                 }
               },
-              "queryRef": "v2_environmental_risk_metrics.city",
+              "queryRef": "v2_dim_city.city",
               "nativeQueryRef": "city"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_dim_city"
+                    }
+                  },
+                  "Property": "country"
+                }
+              },
+              "queryRef": "v2_dim_city.country",
+              "nativeQueryRef": "country"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_dim_city"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "v2_dim_city.region",
+              "nativeQueryRef": "region"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_dim_city"
+                    }
+                  },
+                  "Property": "population_tier"
+                }
+              },
+              "queryRef": "v2_dim_city.population_tier",
+              "nativeQueryRef": "population_tier"
             },
             {
               "field": {
@@ -289,7 +331,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Composite Risk Breakdown & Primary Drivers'"
+                  "Value": "'City Profile & Risk Breakdown'"
                 }
               }
             },

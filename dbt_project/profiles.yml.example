@@ -7,7 +7,7 @@ weather_intelligence:
       host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
       port: "{{ env_var('POSTGRES_PORT', '5433') | int }}"
       user: "{{ env_var('POSTGRES_USER', 'weather_app') }}"
-      password: "{{ env_var('POSTGRES_PASSWORD', 'weather_dev_pass') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'set_postgres_password_in_env') }}"
       dbname: "{{ env_var('POSTGRES_DB', 'weather_intelligence') }}"
       schema: analytics
       threads: 4

@@ -163,5 +163,7 @@ def detect_environmental_anomalies(
         )
 
     return (
-        pd.DataFrame(findings).drop_duplicates(subset=["city", "observation_time_utc", "metric"]).reset_index(drop=True)
+        pd.DataFrame(findings)
+        .drop_duplicates(subset=["city", "country", "observation_time_utc", "metric"])
+        .reset_index(drop=True)
     )

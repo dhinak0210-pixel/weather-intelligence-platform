@@ -1,0 +1,10 @@
+project_name            = "weather-intelligence"
+environment             = "prod"
+account_suffix          = "replace-with-unique-id"
+aws_region              = "ap-south-1"
+db_instance_class       = "db.t4g.small"
+db_allocated_storage_gb = 50
+enable_schedule         = true
+ecs_cpu                 = "1024"
+ecs_memory              = "2048"
+api_desired_count       = 2

@@ -2,7 +2,8 @@
 
 An end-to-end environmental Data Engineering, Analytics Engineering, Business Intelligence, DevOps, and Cloud-Ready platform that ingests live weather, air quality, and forecast telemetry across **12 global cities**, processes records through a **Medallion Architecture (Bronze / Silver / Gold)** into **PostgreSQL 16** (with SQLite fallback), transforms models with **dbt Core**, evaluates **Composite Risk, Rolling Trends, Z-Score/IQR Anomalies, Forecast Accuracy, and Stateful Alerts**, serves data via **FastAPI**, and exports an **Enterprise 6-Page Power BI Semantic Model**.
 
-> Note: V1 legacy scripts and SQLite pipeline ([`scripts/`](scripts/), [`db/weather.db`](db/weather.db)) remain fully intact and tested alongside the V2 enterprise platform.
+> **Active V2 Production Platform:** `ingestion/`, `storage/`, `warehouse/`, `dbt_project/`, `analytics/`, `monitoring/`, `orchestration/`, `api/`, `powerbi/`, `powerbi_project_v2/`, `infrastructure/`.  
+> **Legacy V1 Preserved Reference:** [`scripts/`](scripts/), [`powerbi_project/`](powerbi_project/), and [`data/processed/powerbi/`](data/processed/powerbi/) remain documented as archived V1 artifacts solely to preserve regression tests (`tests/test_*.py`).
 
 ---
 
@@ -154,13 +155,14 @@ pip install -r requirements.txt
 
 ## 8. Environment Setup
 
-1. Copy `.env.example` to `.env` if you customize credentials locally (`.env` is gitignored and excluded by `.dockerignore`):
+1. Copy `.env.example` to `.env` (`.env` is gitignored and excluded by `.dockerignore`) and set `POSTGRES_PASSWORD` (required by `docker-compose.yml` with no hardcoded fallback) plus optional `API_KEY`:
    ```bash
    cp .env.example .env
+   # Edit .env and set strong values for POSTGRES_PASSWORD and API_KEY
    ```
 2. Default local PostgreSQL runs on host port **`5433`** (intentionally mapped away from default `5432` to avoid port conflicts):
    ```bash
-   export DATABASE_URL="postgresql+psycopg2://weather_app:weather_dev_pass@localhost:5433/weather_intelligence"
+   export DATABASE_URL="postgresql+psycopg2://weather_app:<your-postgres-password>@localhost:5433/weather_intelligence"
    ```
 
 ---
@@ -245,9 +247,9 @@ FastAPI service ([`api/main.py`](api/main.py)) exposing 8 validated endpoints (`
 # Start lightweight PostgreSQL 16 warehouse (384m cap)
 docker compose up -d postgres
 
-# Run full enterprise pipeline into PostgreSQL
-DATABASE_URL="postgresql+psycopg2://weather_app:weather_dev_pass@localhost:5433/weather_intelligence" \
-  .venv/bin/python -m orchestration.pipeline
+# Run full enterprise pipeline into PostgreSQL (using credentials configured in .env)
+set -a && source .env && set +a
+.venv/bin/python -m orchestration.pipeline
 
 # Optional: Launch containerized FastAPI + PostgreSQL together
 docker compose --profile full up -d --build
@@ -258,7 +260,7 @@ Local image verified (`docker build -t weather-intelligence-platform:local .` in
 
 ## 18. CI/CD
 
-10-stage workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (verified green on GitHub Actions): Checkout → Python 3.12 setup → Pip install → Ruff lint → Ruff format check → Unit tests → Integration tests → Data Quality tests → Docker build → Bandit security scan → Test artifact upload.
+11-stage workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (verified green on GitHub Actions): Checkout → Python 3.12 + runtime/`requirements-dbt.txt` → Ruff check & format check (incl. `scripts/` & `tests/`) → Unit & offline V1 tests → Integration tests → Data Quality & E2E tests → `dbt parse` & `docker compose config -q` → Docker build → Bandit scan across V1 + V2 → JUnit artifact upload.
 
 ---
 
@@ -272,25 +274,25 @@ Local image verified (`docker build -t weather-intelligence-platform:local .` in
 
 ## 20. Security
 
-- Parameterized SQL everywhere, Pydantic query validation, non-root Docker user, `.gitignore` + `.dockerignore` credential isolation, and verified **0 Bandit SAST findings** across `3,071` lines (`0` `#nosec` bypasses). Details & limitations documented in [`docs/security.md`](docs/security.md).
+- Configurable `X-API-Key` auth (`401`) on `/api/v1/*`, `CORSMiddleware`, per-IP sliding-window rate limiting (`429`), `${POSTGRES_PASSWORD:?}` enforced in `docker-compose.yml`, parameterized SQL everywhere, non-root Docker user, `.gitignore` + `.dockerignore` credential isolation, and verified **0 Bandit SAST findings** across `5,240` lines (`0` `#nosec` bypasses). Details documented in [`docs/security.md`](docs/security.md).
 
 ---
 
 ## 21. Testing & Measured Benchmarks
 
-- **Pytest:** `27 / 27 PASSED` (`5.24s`) spanning V2 Unit (5), Integration + FastAPI (1), Data Quality (1), E2E + Bronze Recovery (1), and V1 Regression (19).
-- **dbt Core:** `27 / 27 PASS` (`0` errors).
-- **Ruff & Bandit:** `All checks passed!`, `75 files already formatted`, `0` Bandit findings.
-- **Live PostgreSQL Pipeline:** `11.257s` end-to-end across 12 cities (`100.0%` DQ score, `1.614s` pure warehouse reload).
+- **Pytest:** `30 / 30 PASSED` spanning V2 Unit (7), Integration + FastAPI Security (2), Data Quality (1), E2E + Bronze Recovery (1), and V1 Regression (19).
+- **dbt Core:** `dbt seed` (`PASS=1`), `dbt source freshness` (`PASS=3`), `dbt run` (`9/9 OK`), `dbt test` (`27 / 27 PASS`, `0` errors).
+- **Ruff & Bandit:** `All checks passed!` across all Python dirs (`scripts/` & `tests/` included), `0` Bandit findings.
+- **Forecast Verification:** `48` matched live forecast-actual hours (`MAE = 0.0458°C`, `RMSE = 0.1671°C`, `Bias = -0.0292°C`).
 - Full details in [`docs/testing_report.md`](docs/testing_report.md).
 
 ---
 
 ## 22. Known Limitations
 
-1. **Power BI Desktop `.pbix` Generation:** Requires Windows; `.pbix` compilation and interactive RLS ("View as Role") testing remain to be executed on Windows using the exported CSVs, DAX, and Power Query assets.
-2. **AWS Infrastructure:** Terraform HCL passed static validation (`terraform fmt` / `terraform validate`) cleanly, and has intentionally not been applied to AWS to prevent incurring cloud charges.
-3. **Local FastAPI Auth:** Local development endpoints do not enforce OAuth/API-key auth; add TLS + gateway authentication before internet exposure.
+1. **Power BI Desktop `.pbix` & UI RLS Sign-Off:** Power BI Desktop is Windows-only; while `Weather_Intelligence_V2_Model` defines all 4 RLS roles and `Weather Intelligence` is live in Fabric, interactive "View as Role" / "Test as role" verification must be executed in Windows Desktop or Power BI Service UI.
+2. **AWS Infrastructure:** Complete Terraform modules (VPC, private subnets, SGs, RDS, S3, ECS, Secrets Manager, EventBridge) passed `terraform fmt` & `terraform validate` statically and remain unapplied to avoid cloud charges.
+3. **Production Perimeter TLS:** FastAPI enforces `X-API-Key` when `API_KEY` is set; add HTTPS TLS termination at a reverse proxy / AWS ALB before internet exposure.
 
 ---
 

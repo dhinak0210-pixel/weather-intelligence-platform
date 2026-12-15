@@ -24,8 +24,9 @@ source .venv/bin/activate        # On Windows PowerShell: .venv\Scripts\Activate
 # 3. Install dependencies
 pip install -r requirements.txt
 
-# 4. (Optional) Customize environment thresholds
+# 4. Copy .env.example to .env and configure credentials (required for Docker Compose)
 cp .env.example .env
+# Edit .env and set POSTGRES_PASSWORD (no fallback password in docker-compose.yml) and optional API_KEY
 ```
 
 ---

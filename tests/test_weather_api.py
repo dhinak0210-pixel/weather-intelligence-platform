@@ -104,6 +104,7 @@ def test_timestamp_normalization_to_utc() -> None:
     assert len(WEATHER_VARIABLES) == 7
 
 
+@pytest.mark.live_api
 def test_live_weather_api_connectivity() -> None:
     payload = fetch_weather_data(11.0168, 76.9558)
     assert "current" in payload and "hourly" in payload

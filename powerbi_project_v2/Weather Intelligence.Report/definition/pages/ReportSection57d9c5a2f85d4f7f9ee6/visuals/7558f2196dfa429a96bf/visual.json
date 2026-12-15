@@ -90,6 +90,20 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
+                      "Entity": "v2_fact_weather"
+                    }
+                  },
+                  "Property": "Rainfall Total"
+                }
+              },
+              "queryRef": "v2_fact_weather.Rainfall Total",
+              "nativeQueryRef": "Rainfall Total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
                       "Entity": "v2_data_quality_metrics"
                     }
                   },

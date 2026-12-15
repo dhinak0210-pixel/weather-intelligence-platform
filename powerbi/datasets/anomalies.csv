@@ -6,14 +6,19 @@ Beijing,China,2026-12-15T10:00:00Z,PM2_5,262.6,105.05,47.98,3.28,True,High,"PM2_
 Beijing,China,2026-12-15T11:00:00Z,PM2_5,267.3,110.95,57.85,2.7,True,High,"PM2_5=267.30 deviated from rolling mean 110.95 (z=2.70, IQR_outlier=True)"
 Beijing,China,2026-12-15T12:00:00Z,PM2_5,273.8,117.38,66.39,2.36,True,Moderate,"PM2_5=273.80 deviated from rolling mean 117.38 (z=2.36, IQR_outlier=True)"
 Beijing,China,2026-12-15T13:00:00Z,PM2_5,285.0,123.76,74.35,2.17,True,Moderate,"PM2_5=285.00 deviated from rolling mean 123.76 (z=2.17, IQR_outlier=True)"
+Beijing,China,2026-12-15T14:00:00Z,PM2_5,305.5,130.88,82.76,2.11,True,Moderate,"PM2_5=305.50 deviated from rolling mean 130.88 (z=2.11, IQR_outlier=True)"
+Beijing,China,2026-12-15T15:00:00Z,PM2_5,315.7,138.78,90.61,1.95,True,Moderate,"PM2_5=315.70 deviated from rolling mean 138.78 (z=1.95, IQR_outlier=True)"
 Bengaluru,India,2026-12-14T13:00:00Z,PM2_5,38.1,25.3,4.8,2.66,False,Moderate,"PM2_5=38.10 deviated from rolling mean 25.30 (z=2.66, IQR_outlier=False)"
 Bengaluru,India,2026-12-14T14:00:00Z,PM2_5,41.4,25.67,5.62,2.8,False,Moderate,"PM2_5=41.40 deviated from rolling mean 25.67 (z=2.80, IQR_outlier=False)"
+Lahore,Pakistan,2026-12-15T15:00:00Z,PM2_5,163.4,83.23,33.4,2.4,True,Moderate,"PM2_5=163.40 deviated from rolling mean 83.23 (z=2.40, IQR_outlier=True)"
 London,United Kingdom,2026-12-13T17:00:00Z,PM2_5,7.1,4.32,1.04,2.67,False,Moderate,"PM2_5=7.10 deviated from rolling mean 4.32 (z=2.67, IQR_outlier=False)"
 London,United Kingdom,2026-12-13T18:00:00Z,PM2_5,9.0,4.56,1.46,3.04,False,Moderate,"PM2_5=9.00 deviated from rolling mean 4.56 (z=3.04, IQR_outlier=False)"
 London,United Kingdom,2026-12-13T19:00:00Z,PM2_5,10.6,4.87,1.94,2.96,True,High,"PM2_5=10.60 deviated from rolling mean 4.87 (z=2.96, IQR_outlier=True)"
 London,United Kingdom,2026-12-13T20:00:00Z,PM2_5,11.6,5.19,2.37,2.7,True,High,"PM2_5=11.60 deviated from rolling mean 5.19 (z=2.70, IQR_outlier=True)"
 London,United Kingdom,2026-12-13T21:00:00Z,PM2_5,12.5,5.52,2.77,2.52,True,High,"PM2_5=12.50 deviated from rolling mean 5.52 (z=2.52, IQR_outlier=True)"
 London,United Kingdom,2026-12-13T22:00:00Z,PM2_5,12.0,5.8,3.02,2.05,True,Moderate,"PM2_5=12.00 deviated from rolling mean 5.80 (z=2.05, IQR_outlier=True)"
+London,United Kingdom,2026-12-15T14:00:00Z,PM2_5,4.1,0.17,0.82,4.8,False,High,"PM2_5=4.10 deviated from rolling mean 0.17 (z=4.80, IQR_outlier=False)"
+London,United Kingdom,2026-12-15T15:00:00Z,PM2_5,3.8,0.33,1.09,3.18,False,Moderate,"PM2_5=3.80 deviated from rolling mean 0.33 (z=3.18, IQR_outlier=False)"
 Mumbai,India,2026-12-13T15:00:00Z,PM2_5,31.0,24.77,2.3,2.71,False,Moderate,"PM2_5=31.00 deviated from rolling mean 24.77 (z=2.71, IQR_outlier=False)"
 Mumbai,India,2026-12-13T16:00:00Z,PM2_5,34.8,25.36,3.25,2.91,False,Moderate,"PM2_5=34.80 deviated from rolling mean 25.36 (z=2.91, IQR_outlier=False)"
 Mumbai,India,2026-12-13T17:00:00Z,PM2_5,37.8,26.06,4.25,2.76,False,Moderate,"PM2_5=37.80 deviated from rolling mean 26.06 (z=2.76, IQR_outlier=False)"
@@ -55,6 +60,8 @@ Tokyo,Japan,2026-12-13T22:00:00Z,RAINFALL_MM,3.2,0.67,0.88,2.86,True,High,"RAINF
 Tokyo,Japan,2026-12-13T23:00:00Z,RAINFALL_MM,2.5,0.75,0.94,1.87,True,Moderate,"RAINFALL_MM=2.50 deviated from rolling mean 0.75 (z=1.87, IQR_outlier=True)"
 Tokyo,Japan,2026-12-14T00:00:00Z,RAINFALL_MM,1.1,0.8,0.93,0.33,True,Moderate,"RAINFALL_MM=1.10 deviated from rolling mean 0.80 (z=0.33, IQR_outlier=True)"
 Tokyo,Japan,2026-12-14T01:00:00Z,RAINFALL_MM,1.4,0.85,0.92,0.59,True,Moderate,"RAINFALL_MM=1.40 deviated from rolling mean 0.85 (z=0.59, IQR_outlier=True)"
+Tokyo,Japan,2026-12-14T12:00:00Z,RAINFALL_MM,1.0,0.67,0.85,0.39,True,Moderate,"RAINFALL_MM=1.00 deviated from rolling mean 0.67 (z=0.39, IQR_outlier=True)"
+Tokyo,Japan,2026-12-14T13:00:00Z,RAINFALL_MM,1.0,0.71,0.84,0.34,True,Moderate,"RAINFALL_MM=1.00 deviated from rolling mean 0.71 (z=0.34, IQR_outlier=True)"
 Beijing,China,2026-12-13T09:00:00Z,PM2_5_SPIKE,85.2,48.0,0.0,0.0,False,Moderate,Sudden 1h PM2.5 spike from 48.0 to 85.2 µg/m³ (+77.5%)
 Beijing,China,2026-12-14T09:00:00Z,PM2_5_SPIKE,71.5,23.0,0.0,0.0,False,High,Sudden 1h PM2.5 spike from 23.0 to 71.5 µg/m³ (+210.9%)
 Beijing,China,2026-12-14T10:00:00Z,PM2_5_SPIKE,110.8,71.5,0.0,0.0,False,Moderate,Sudden 1h PM2.5 spike from 71.5 to 110.8 µg/m³ (+55.0%)

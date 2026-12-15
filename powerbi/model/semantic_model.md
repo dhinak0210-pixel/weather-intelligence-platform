@@ -3,8 +3,8 @@
 ## 1. Star Schema & Relationship Rules
 
 - **Conformed Dimensions (1-Side):** `dim_city` (`city_id`), `dim_date` (`date_key`, marked as Date Table on `dim_date[date]`), `dim_time` (`time_key`), `dim_pollutant` (`pollutant_code`).
-- **Fact Tables (Many-Side):** `fact_weather`, `fact_air_quality`, `fact_forecast`, `fact_environmental_alerts`, `environmental_risk_metrics`, `anomalies`.
-- **Operational Tables:** `data_quality_metrics`, `pipeline_execution_history`.
+- **Fact Tables (Many-Side):** `fact_weather`, `fact_air_quality`, `fact_forecast`, `fact_environmental_alerts`, `environmental_risk_metrics`, `anomalies`, `agg_daily_city_metrics`, `pollution_trends`.
+- **Intentionally Standalone Operational & Reference Tables:** `data_quality_metrics`, `pipeline_execution_history`, and `dim_pollutant`. Pipeline telemetry (`checked_at_utc`, `completed_at_utc`) operates at batch-run grain rather than `YYYYMMDD` city-observation grain, so measures query latest runs directly via `MAX(checked_at_utc)` / `MAX(completed_at_utc)` without synthetic date joins; `dim_pollutant` provides static WHO guideline metadata.
 - **Filtering Direction:** **Single-direction (`1 -> *`)** across all relationships. No bidirectional or many-to-many relationships are used, preventing filter-context ambiguity and preserving DirectLake/Import performance.
 
 | Dimension (1) | Key | Fact (*) | Key | Cardinality | Cross-Filter |

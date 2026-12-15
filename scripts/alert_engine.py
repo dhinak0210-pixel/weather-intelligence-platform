@@ -203,18 +203,20 @@ def evaluate_city_conditions(
     return evaluations
 
 
+_LATEST_ROW_QUERIES = {
+    "weather_readings": ("SELECT * FROM weather_readings WHERE city_id = ? ORDER BY observation_time_utc DESC LIMIT 1"),
+    "air_quality_readings": (
+        "SELECT * FROM air_quality_readings WHERE city_id = ? ORDER BY observation_time_utc DESC LIMIT 1"
+    ),
+}
+
+
 def _fetch_latest_row(conn: sqlite3.Connection, table: str, city_id: int) -> dict[str, Any] | None:
     """Fetch most recent observation row for a city from weather or air quality table."""
-    row = conn.execute(
-        f"""
-        SELECT *
-        FROM {table}
-        WHERE city_id = ?
-        ORDER BY observation_time_utc DESC
-        LIMIT 1
-        """,
-        (city_id,),
-    ).fetchone()
+    sql = _LATEST_ROW_QUERIES.get(table)
+    if sql is None:
+        raise ValueError(f"Unsupported observation table: {table}")
+    row = conn.execute(sql, (city_id,)).fetchone()
     return dict(row) if row else None
 
 

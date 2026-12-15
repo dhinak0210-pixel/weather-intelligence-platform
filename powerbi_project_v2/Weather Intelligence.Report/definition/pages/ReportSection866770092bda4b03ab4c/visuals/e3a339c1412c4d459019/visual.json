@@ -1,73 +1,129 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "592bce8ef48c4ce293a2",
+  "name": "e3a339c1412c4d459019",
   "position": {
-    "x": 32,
-    "y": 264,
-    "z": 4000,
+    "x": 972,
+    "y": 664,
+    "z": 5000,
     "width": 916,
-    "height": 380,
-    "tabOrder": 4000
+    "height": 384,
+    "tabOrder": 5000
   },
   "visual": {
-    "visualType": "areaChart",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
-        "Category": {
+        "Values": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "v2_fact_weather"
+                      "Entity": "v2_anomalies"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "v2_anomalies.city",
+              "nativeQueryRef": "city"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_anomalies"
                     }
                   },
                   "Property": "observation_time_utc"
                 }
               },
-              "queryRef": "v2_fact_weather.observation_time_utc",
+              "queryRef": "v2_anomalies.observation_time_utc",
               "nativeQueryRef": "observation_time_utc"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
+            },
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "v2_fact_weather"
+                      "Entity": "v2_anomalies"
                     }
                   },
-                  "Property": "Average Temperature"
+                  "Property": "metric"
                 }
               },
-              "queryRef": "v2_fact_weather.Average Temperature",
-              "nativeQueryRef": "Average Temperature"
+              "queryRef": "v2_anomalies.metric",
+              "nativeQueryRef": "metric"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_anomalies"
+                    }
+                  },
+                  "Property": "observed_value"
+                }
+              },
+              "queryRef": "v2_anomalies.observed_value",
+              "nativeQueryRef": "observed_value"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_anomalies"
+                    }
+                  },
+                  "Property": "severity"
+                }
+              },
+              "queryRef": "v2_anomalies.severity",
+              "nativeQueryRef": "severity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_anomalies"
+                    }
+                  },
+                  "Property": "explanation"
+                }
+              },
+              "queryRef": "v2_anomalies.explanation",
+              "nativeQueryRef": "explanation"
             }
           ]
         }
       }
     },
     "objects": {
-      "legend": [
+      "columnHeaders": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelColor": {
+            "fontColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#CBD5E1'"
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0F172A'"
                     }
                   }
                 }
@@ -76,46 +132,48 @@
           }
         }
       ],
-      "categoryAxis": [
+      "values": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelColor": {
+            "fontColorPrimary": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94A3B8'"
+                      "Value": "'#F8FAFC'"
                     }
                   }
                 }
               }
-            }
-          }
-        }
-      ],
-      "valueAxis": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
             },
-            "labelColor": {
+            "backColorPrimary": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#94A3B8'"
+                      "Value": "'#1C2541'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#162038'"
                     }
                   }
                 }
@@ -245,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Hourly Temperature History (deg C)'"
+                  "Value": "'City Anomalies & Daily Rollup Alerts'"
                 }
               }
             },

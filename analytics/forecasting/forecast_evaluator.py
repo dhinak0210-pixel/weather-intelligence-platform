@@ -51,14 +51,33 @@ def evaluate_forecast_accuracy(
         empty = pd.DataFrame()
         return {"by_city": empty, "by_horizon": empty}
 
-    actuals = weather_df[["city", "country", "observation_time_utc", "temperature_c", "rain_mm"]].rename(
-        columns={
-            "observation_time_utc": "forecast_target_time_utc",
-            "temperature_c": "actual_temperature_c",
-            "rain_mm": "actual_rain_mm",
-        }
+    observed = (
+        weather_df[weather_df["record_type"].isin(["hourly_observed", "historical_backfill"])].copy()
+        if "record_type" in weather_df.columns
+        else weather_df.copy()
     )
-    joined = forecast_df.merge(actuals, on=["city", "country", "forecast_target_time_utc"], how="inner")
+    if observed.empty:
+        empty = pd.DataFrame()
+        return {"by_city": empty, "by_horizon": empty}
+
+    actuals = (
+        observed[["city", "country", "observation_time_utc", "temperature_c", "rain_mm"]]
+        .drop_duplicates(subset=["city", "country", "observation_time_utc"], keep="first")
+        .rename(
+            columns={
+                "observation_time_utc": "forecast_target_time_utc",
+                "temperature_c": "actual_temperature_c",
+                "rain_mm": "actual_rain_mm",
+            }
+        )
+    )
+    f_dedup_cols = [
+        c
+        for c in ("city", "country", "forecast_target_time_utc", "forecast_generated_at_utc")
+        if c in forecast_df.columns
+    ]
+    f_clean = forecast_df.drop_duplicates(subset=f_dedup_cols, keep="last") if f_dedup_cols else forecast_df
+    joined = f_clean.merge(actuals, on=["city", "country", "forecast_target_time_utc"], how="inner")
     if joined.empty:
         empty = pd.DataFrame()
         return {"by_city": empty, "by_horizon": empty}

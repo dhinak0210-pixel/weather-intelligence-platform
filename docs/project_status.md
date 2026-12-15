@@ -1,34 +1,21 @@
-# Project Status & Stage Checkpoints
+# Project Status & Platform Checkpoints (V1 + V2 Enterprise)
 
-## Stage Checkpoints (Stages 0–9)
+## 1. Platform Overview
 
-| Stage | Description | Status | Key Evidence |
-|---|---|---|---|
-| Stage 0 | Environment & Setup | COMPLETE | `.venv` (Python 3.14.4), `requirements.txt`, `.gitignore`, `.env.example`, `data/cities.csv` (11 cities), Git initialized |
-| Stage 1 | API Integration | COMPLETE | `scripts/common.py`, `scripts/weather_api.py`, `scripts/air_quality_api.py`, `docs/api_notes.md`; live Open-Meteo responses verified |
-| Stage 2 | Data Ingestion & SQLite | COMPLETE | `scripts/database.py`, `scripts/ingest.py`, `db/weather.db`; 3x runs -> 1,738 rows on Run 1, 0 duplicates on Runs 2 & 3 |
-| Stage 3 | Automation Scheduler | COMPLETE | `scripts/scheduler.py`; 2 scheduled cycles executed cleanly with overlap lock & logging |
-| Stage 4 | Data Transformation & Metrics | COMPLETE | `scripts/transform.py`, `scripts/calculate_metrics.py`; 24h metrics, US vs EU AQI, date/city dimensions |
-| Stage 5 | Alert Engine | COMPLETE | `scripts/alert_engine.py`; 13 active alerts created on Run 1, 0 duplicate alerts on Run 2 |
-| Stage 6 | Power BI Data Model | COMPLETE | `scripts/export_powerbi.py`, 7 CSVs in `data/processed/powerbi/`, `reports/power_query.m`, `reports/dax_measures.dax`, `reports/data_dictionary.md` |
-| Stage 7 | Power BI Dashboard Design & Hosting | COMPLETE (Hosted; visual screenshot check blocked on Linux without `az`/Desktop) | Hosted in Fabric Workspace `Weather and Air Quality Monitor` (`6feeb303-6670-4098-b08d-6948eb5ddb4b`), Lakehouse `weather_air_lakehouse`, DirectLake model `Weather_Air_Quality_Model` (`e810929f-777c-4282-8393-b7b7475ef660`), and 5-page PBIR report `Live Weather and Air Quality Monitor` (`7765ad3b-880c-462d-8c2c-5a9a1588b78a`) |
-| Stage 8 | Testing & QA | COMPLETE | `.venv/bin/pytest -v`: 19/19 tests passed in 3.26s; documented in `docs/testing_report.md` |
-| Stage 9 | Documentation & Delivery | COMPLETE | `README.md`, `docs/architecture.md`, `docs/setup_guide.md`, `docs/testing_report.md`, `docs/project_status.md` |
+The workspace implements the **Enterprise Weather Intelligence & Environmental Risk Analytics Platform (V2)** across **12 global cities** (`config/cities.csv`), while preserving V1 legacy pipelines cleanly for regression verification.
 
-## Final Project Audit Report
+## 2. Milestones & Components
 
-| Component | Status | Evidence |
+| Component | Status | Verified Evidence |
 |---|---|---|
-| Environment | COMPLETE | Ubuntu Linux x86_64, Python 3.14.4, Git 2.53.0, `.venv` with all 5 pinned packages installed, folder structure verified |
-| Weather API | COMPLETE | `scripts/weather_api.py` integrated with `api.open-meteo.com/v1/forecast`; live Coimbatore & 11-city fetch verified |
-| Air Quality API | COMPLETE | `scripts/air_quality_api.py` integrated with `air-quality-api.open-meteo.com/v1/air-quality`; live fetch & 7 pollutant fields verified |
-| Database | COMPLETE | `db/weather.db` initialized with `cities`, `weather_readings`, `air_quality_readings`, `forecast`, `alerts`, `ingestion_runs`, FKs & unique indexes |
-| Ingestion | COMPLETE | `scripts/ingest.py` processed 11/11 cities (1,738 rows Run 1); Runs 2 & 3 inserted 0 duplicates |
-| Scheduler | COMPLETE | `scripts/scheduler.py` executed 2 consecutive scheduled runs (`11/11` cities each) with non-blocking overlap lock |
-| Transformation | COMPLETE | `scripts/transform.py` & `scripts/calculate_metrics.py` produced validated 24h rolling metrics, 18/24h completeness checks, and US vs EU AQI categories |
-| Alert Engine | COMPLETE | `scripts/alert_engine.py` generated 13 real active alerts and verified 0 duplicate rows on re-run + resolution lifecycle in tests |
-| Power BI Data Model | COMPLETE | 7 star-schema CSVs exported to `data/processed/powerbi/`, `reports/power_query.m`, `reports/data_dictionary.md`, SQL baseline validated |
-| DAX Measures | COMPLETE | All 14 required measures + 3 helper measures implemented in `reports/dax_measures.dax` and verified against `validate_sql_baseline_metrics()` |
-| Dashboard | PARTIAL | 5-page PBIR report `Live Weather and Air Quality Monitor` (`7765ad3b-880c-462d-8c2c-5a9a1588b78a`) deployed & bound to `Weather_Air_Quality_Model` in Power BI Service (`0` PBIR schema errors); automated visual screenshot capture blocked (`az` CLI & Windows Power BI Desktop absent on Linux) |
-| Testing | COMPLETE | 19/19 `pytest` unit + integration tests passed in 3.26s (`docs/testing_report.md`) |
-| Documentation | COMPLETE | Complete 18-section `README.md`, `docs/architecture.md` (with Mermaid diagrams & interview Q&A), `docs/setup_guide.md`, `docs/api_notes.md`, `docs/testing_report.md` |
+| **Environment & Config** | `COMPLETE` | Python `3.14.4` (`.venv`), `requirements.txt`, `requirements-dbt.txt`, `.gitignore`, `.dockerignore`, `.env.example`, `config/cities.csv` (12 cities), `config/thresholds.yaml`, `config/settings.yaml` |
+| **Open-Meteo Connectors & Extractors** | `COMPLETE` | `ingestion/` modules with 15s timeouts, exponential backoff retries, schema checks, and partial-city fault isolation (`12/12` cities ingested cleanly) |
+| **Medallion Lake (Bronze / Silver / Gold)** | `COMPLETE` | Immutable Bronze JSON + manifests (`storage/bronze/`), deduplicated UTC Silver Parquet + `rejected_records.parquet` (`storage/silver/`), Gold star schema (`storage/gold/`) with `48` matched forecast-actual hours |
+| **PostgreSQL Warehouse & dbt Core** | `COMPLETE` | PostgreSQL 16 (`analytics`, `ops` schemas on port `5433`) + SQLite fallback; `dbt_project/` with `9` models, source freshness (`3/3`), `27/27` dbt tests, and docs catalog |
+| **Analytics & Anomaly Detection** | `COMPLETE` | US EPA vs EEA European AQI separation, 0–100 composite risk index, rolling pollution trends, Z-score/IQR anomaly detection deduplicated by `(city, country, observation_time_utc, metric)`, exact-timestamp MAE/RMSE/Bias |
+| **Alert Engine & Data Quality** | `COMPLETE` | Stateful deduplicated alert lifecycle (`OPEN`/`ACKNOWLEDGED`/`ESCALATED`/`RESOLVED`) with `fact_alert_history`; 5-dimension Data Quality engine (`100.0%` live DQ score) |
+| **FastAPI REST Service** | `COMPLETE` | 8 endpoints (`api/main.py`) with optional `X-API-Key` header auth (`401` on invalid key), `CORSMiddleware`, per-IP sliding-window rate limiting (`429`), and PostgreSQL/SQLite health check |
+| **Docker & GitHub Actions CI/CD** | `COMPLETE` | Non-root `Dockerfile`, resource-capped `docker-compose.yml` requiring `${POSTGRES_PASSWORD:?}` with no fallback password, 11-step `.github/workflows/ci.yml` passing on GitHub Actions |
+| **Power BI Semantic Model & Reports** | `COMPLETE` (Service Hosted; Windows Desktop RLS UI pending) | `14` `v2_*` Delta tables in Fabric `weather_air_lakehouse.Lakehouse`; DirectLake `Weather_Intelligence_V2_Model` (`9612c1ba-1dc0-45e5-970d-7e5531c94145`) with scheduled refresh & verified DAX (`Forecast MAE 0.0458°C`, `Fresh`); 6-page `Weather Intelligence` (`1ed28e59-ca54-4111-a8fb-d0a7215dd687`) & 5-page `Live Weather and Air Quality Monitor` (`7765ad3b-880c-462d-8c2c-5a9a1588b78a`) validated with `0` PBIR errors |
+| **Terraform AWS Infrastructure** | `PARTIAL` (Unapplied by design) | Modular AWS Terraform (`infrastructure/terraform/modules/`) covering VPC, private subnets, DB subnet group, ECS/RDS SGs, RDS PostgreSQL, S3 lake, Secrets Manager, ECS Fargate, CloudWatch, EventBridge, and `dev.tfvars.example`/`prod.tfvars.example`; `terraform validate` passed (`terraform apply` intentionally skipped) |
+| **Automated Testing & Security** | `COMPLETE` | `30/30` `pytest` tests passed; `ruff check` & `ruff format --check` passed across all modules, `scripts/`, and `tests/`; `bandit -ll` returned `0` issues across `5,240` lines (`0` `#nosec`) |

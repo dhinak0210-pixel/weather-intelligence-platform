@@ -156,3 +156,79 @@ def test_pollution_trends_flags_incomplete_windows() -> None:
     out = compute_pollution_trends(df)
     assert pd.isna(out.iloc[0]["pm2_5_24h_avg"])
     assert "INCOMPLETE" in out.iloc[0]["pm2_5_7d_status"]
+
+
+def test_forecast_evaluator_filters_current_snapshots_and_deduplicates() -> None:
+    f_df = pd.DataFrame(
+        [
+            {
+                "city": "C1",
+                "country": "IN",
+                "forecast_target_time_utc": "2026-12-15T12:00:00Z",
+                "forecast_generated_at_utc": "2026-12-15T06:00:00Z",
+                "forecast_lead_time_hours": 6,
+                "temperature_c": 20.0,
+                "rain_mm": 0.0,
+            },
+            # Duplicate generated snapshot should be deduplicated
+            {
+                "city": "C1",
+                "country": "IN",
+                "forecast_target_time_utc": "2026-12-15T12:00:00Z",
+                "forecast_generated_at_utc": "2026-12-15T06:00:00Z",
+                "forecast_lead_time_hours": 6,
+                "temperature_c": 20.0,
+                "rain_mm": 0.0,
+            },
+        ]
+    )
+    w_df = pd.DataFrame(
+        [
+            {
+                "city": "C1",
+                "country": "IN",
+                "observation_time_utc": "2026-12-15T12:00:00Z",
+                "temperature_c": 99.0,
+                "rain_mm": 5.0,
+                "record_type": "current",
+            },
+            {
+                "city": "C1",
+                "country": "IN",
+                "observation_time_utc": "2026-12-15T12:00:00Z",
+                "temperature_c": 21.5,
+                "rain_mm": 0.0,
+                "record_type": "hourly_observed",
+            },
+        ]
+    )
+    res = evaluate_forecast_accuracy(f_df, w_df)
+    assert res["by_city"].iloc[0]["matched_hours"] == 1
+    assert res["by_city"].iloc[0]["temp_mae_c"] == 1.5
+
+
+def test_anomaly_deduplication_preserves_same_city_name_in_different_countries() -> None:
+    cfg = load_platform_config()
+    base = datetime(2026, 12, 14, 0, 0, tzinfo=UTC)
+    aq_rows = []
+    for country in ("USA", "UK"):
+        for h in range(20):
+            ts = (base + timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+            val = 20.0 if h < 19 else 160.0
+            aq_rows.append(
+                {
+                    "city": "Springfield",
+                    "country": country,
+                    "observation_time_utc": ts,
+                    "pm2_5": val,
+                    "pm10": 30.0,
+                    "us_aqi": 50.0,
+                }
+            )
+    anomalies = detect_environmental_anomalies(
+        pd.DataFrame(columns=["city", "country", "observation_time_utc", "temperature_c", "rain_mm"]),
+        pd.DataFrame(aq_rows),
+        cfg,
+    )
+    countries = set(anomalies[anomalies["city"] == "Springfield"]["country"])
+    assert countries == {"USA", "UK"}

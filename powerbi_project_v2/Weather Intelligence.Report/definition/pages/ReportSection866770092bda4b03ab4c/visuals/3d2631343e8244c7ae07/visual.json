@@ -1,129 +1,73 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "0d1b604d9efd484d931c",
+  "name": "3d2631343e8244c7ae07",
   "position": {
-    "x": 32,
-    "y": 664,
-    "z": 5000,
-    "width": 916,
-    "height": 384,
-    "tabOrder": 5000
+    "x": 1280,
+    "y": 264,
+    "z": 4000,
+    "width": 608,
+    "height": 380,
+    "tabOrder": 4000
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "v2_agg_daily_city_metrics"
+                      "Entity": "v2_dim_date"
                     }
                   },
-                  "Property": "city"
+                  "Property": "date"
                 }
               },
-              "queryRef": "v2_agg_daily_city_metrics.city",
-              "nativeQueryRef": "city"
-            },
+              "queryRef": "v2_dim_date.date",
+              "nativeQueryRef": "date"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "v2_agg_daily_city_metrics"
+                      "Entity": "v2_fact_weather"
                     }
                   },
-                  "Property": "date_key"
+                  "Property": "Daily Rainfall"
                 }
               },
-              "queryRef": "v2_agg_daily_city_metrics.date_key",
-              "nativeQueryRef": "date_key"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "v2_agg_daily_city_metrics"
-                    }
-                  },
-                  "Property": "avg_temperature_c"
-                }
-              },
-              "queryRef": "v2_agg_daily_city_metrics.avg_temperature_c",
-              "nativeQueryRef": "avg_temperature_c"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "v2_agg_daily_city_metrics"
-                    }
-                  },
-                  "Property": "total_rainfall_mm"
-                }
-              },
-              "queryRef": "v2_agg_daily_city_metrics.total_rainfall_mm",
-              "nativeQueryRef": "total_rainfall_mm"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "v2_agg_daily_city_metrics"
-                    }
-                  },
-                  "Property": "avg_pm2_5"
-                }
-              },
-              "queryRef": "v2_agg_daily_city_metrics.avg_pm2_5",
-              "nativeQueryRef": "avg_pm2_5"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "v2_agg_daily_city_metrics"
-                    }
-                  },
-                  "Property": "max_us_aqi"
-                }
-              },
-              "queryRef": "v2_agg_daily_city_metrics.max_us_aqi",
-              "nativeQueryRef": "max_us_aqi"
+              "queryRef": "v2_fact_weather.Daily Rainfall",
+              "nativeQueryRef": "Daily Rainfall"
             }
           ]
         }
       }
     },
     "objects": {
-      "columnHeaders": [
+      "legend": [
         {
           "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#E2E8F0'"
-                    }
-                  }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             },
-            "backColor": {
+            "labelColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0F172A'"
+                      "Value": "'#CBD5E1'"
                     }
                   }
                 }
@@ -132,48 +76,46 @@
           }
         }
       ],
-      "values": [
+      "categoryAxis": [
         {
           "properties": {
-            "fontColorPrimary": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F8FAFC'"
+                      "Value": "'#94A3B8'"
                     }
                   }
                 }
               }
-            },
-            "backColorPrimary": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1C2541'"
-                    }
-                  }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             },
-            "fontColorSecondary": {
+            "labelColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#E2E8F0'"
-                    }
-                  }
-                }
-              }
-            },
-            "backColorSecondary": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#162038'"
+                      "Value": "'#94A3B8'"
                     }
                   }
                 }
@@ -303,7 +245,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Daily City Summary Rollup'"
+                  "Value": "'Daily Rainfall History (mm)'"
                 }
               }
             },

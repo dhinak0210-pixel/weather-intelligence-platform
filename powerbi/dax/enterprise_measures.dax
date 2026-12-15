@@ -8,18 +8,16 @@
 
 // --- CORE KPIs (11) ---
 
+// Latest snapshot KPIs respect active dim_date slicers (anchoring to MAX timestamp
+// inside the selected date range, or the global latest timestamp when unsliced).
+
 Latest US AQI =
 AVERAGEX(
     VALUES(dim_city[city_id]),
-    VAR _MaxTS =
-        CALCULATE(
-            MAX(fact_air_quality[observation_time_utc]),
-            REMOVEFILTERS(dim_date)
-        )
+    VAR _MaxTS = MAX(fact_air_quality[observation_time_utc])
     RETURN
         CALCULATE(
             AVERAGE(fact_air_quality[us_aqi]),
-            REMOVEFILTERS(dim_date),
             fact_air_quality[observation_time_utc] = _MaxTS
         )
 )
@@ -27,15 +25,10 @@ AVERAGEX(
 Latest European AQI =
 AVERAGEX(
     VALUES(dim_city[city_id]),
-    VAR _MaxTS =
-        CALCULATE(
-            MAX(fact_air_quality[observation_time_utc]),
-            REMOVEFILTERS(dim_date)
-        )
+    VAR _MaxTS = MAX(fact_air_quality[observation_time_utc])
     RETURN
         CALCULATE(
             AVERAGE(fact_air_quality[european_aqi]),
-            REMOVEFILTERS(dim_date),
             fact_air_quality[observation_time_utc] = _MaxTS
         )
 )
@@ -49,15 +42,10 @@ AVERAGE(fact_air_quality[pm10])
 Average Temperature =
 AVERAGEX(
     VALUES(dim_city[city_id]),
-    VAR _MaxTS =
-        CALCULATE(
-            MAX(fact_weather[observation_time_utc]),
-            REMOVEFILTERS(dim_date)
-        )
+    VAR _MaxTS = MAX(fact_weather[observation_time_utc])
     RETURN
         CALCULATE(
             AVERAGE(fact_weather[temperature_c]),
-            REMOVEFILTERS(dim_date),
             fact_weather[observation_time_utc] = _MaxTS
         )
 )
@@ -119,11 +107,7 @@ RETURN
 PM2.5 24-Hour Rolling Average =
 AVERAGEX(
     VALUES(dim_city[city_id]),
-    VAR _LatestTS =
-        CALCULATE(
-            MAX(fact_air_quality[observation_time_utc]),
-            REMOVEFILTERS(dim_date)
-        )
+    VAR _LatestTS = MAX(fact_air_quality[observation_time_utc])
     VAR _StartTS = _LatestTS - (23 / 24)
     RETURN
         CALCULATE(
@@ -137,11 +121,7 @@ AVERAGEX(
 PM2.5 7-Day Rolling Average =
 AVERAGEX(
     VALUES(dim_city[city_id]),
-    VAR _LatestTS =
-        CALCULATE(
-            MAX(fact_air_quality[observation_time_utc]),
-            REMOVEFILTERS(dim_date)
-        )
+    VAR _LatestTS = MAX(fact_air_quality[observation_time_utc])
     VAR _StartTS = _LatestTS - 7
     RETURN
         CALCULATE(

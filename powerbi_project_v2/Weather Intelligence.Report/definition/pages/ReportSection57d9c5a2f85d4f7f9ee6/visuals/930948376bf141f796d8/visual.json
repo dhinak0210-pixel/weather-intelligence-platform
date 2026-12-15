@@ -10,7 +10,7 @@
     "tabOrder": 4000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "scatterChart",
     "query": {
       "queryState": {
         "Category": {
@@ -31,8 +31,104 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_dim_city"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "v2_dim_city.region",
+              "nativeQueryRef": "region"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "v2_dim_city"
+                        }
+                      },
+                      "Property": "longitude"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(v2_dim_city.longitude)",
+              "nativeQueryRef": "Longitude"
+            }
+          ]
+        },
         "Y": {
           "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "v2_dim_city"
+                        }
+                      },
+                      "Property": "latitude"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(v2_dim_city.latitude)",
+              "nativeQueryRef": "Latitude"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_fact_air_quality"
+                    }
+                  },
+                  "Property": "Latest US AQI"
+                }
+              },
+              "queryRef": "v2_fact_air_quality.Latest US AQI",
+              "nativeQueryRef": "Latest US AQI"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_fact_air_quality"
+                    }
+                  },
+                  "Property": "Latest European AQI"
+                }
+              },
+              "queryRef": "v2_fact_air_quality.Latest European AQI",
+              "nativeQueryRef": "Latest European AQI"
+            },
             {
               "field": {
                 "Measure": {
@@ -46,12 +142,64 @@
               },
               "queryRef": "v2_environmental_risk_metrics.Environmental Risk Score",
               "nativeQueryRef": "Environmental Risk Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_fact_weather"
+                    }
+                  },
+                  "Property": "Average Temperature"
+                }
+              },
+              "queryRef": "v2_fact_weather.Average Temperature",
+              "nativeQueryRef": "Average Temperature"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "v2_fact_environmental_alerts"
+                    }
+                  },
+                  "Property": "Total Active Alerts"
+                }
+              },
+              "queryRef": "v2_fact_environmental_alerts.Total Active Alerts",
+              "nativeQueryRef": "Total Active Alerts"
             }
           ]
         }
       }
     },
     "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
       "legend": [
         {
           "properties": {
@@ -96,6 +244,13 @@
                   }
                 }
               }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -118,6 +273,13 @@
                       "Value": "'#94A3B8'"
                     }
                   }
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -245,7 +407,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Composite Environmental Risk Index (0-100)'"
+                  "Value": "'Global Air Quality Geo Plot (Lon / Lat; Size = US AQI)'"
                 }
               }
             },

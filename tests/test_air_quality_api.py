@@ -96,6 +96,7 @@ def test_fetch_air_quality_retries_503_and_fails_cleanly(tmp_path) -> None:
     assert session.get.call_count == 2
 
 
+@pytest.mark.live_api
 def test_live_air_quality_api_connectivity() -> None:
     payload = fetch_air_quality_data(28.6139, 77.2090)
     assert "current" in payload and "hourly" in payload

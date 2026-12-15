@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import hmac
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Security
+from fastapi.security import APIKeyHeader
 
 from api.schemas.responses import (
     CitiesResponse,
@@ -17,7 +19,23 @@ from api.schemas.responses import (
 from ingestion.config import load_platform_config
 from warehouse.warehouse_manager import WarehouseManager
 
-router = APIRouter(prefix="/api/v1", tags=["Environmental Intelligence"])
+_API_KEY_HEADER = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+def require_api_key(api_key: str | None = Security(_API_KEY_HEADER)) -> None:
+    """Enforce X-API-Key authentication on /api/v1 routes when API_KEY is configured."""
+    expected = load_platform_config().api_key
+    if not expected:
+        return
+    if not api_key or not hmac.compare_digest(api_key, expected):
+        raise HTTPException(status_code=401, detail="Invalid or missing X-API-Key")
+
+
+router = APIRouter(
+    prefix="/api/v1",
+    tags=["Environmental Intelligence"],
+    dependencies=[Depends(require_api_key)],
+)
 
 
 def get_warehouse() -> WarehouseManager:

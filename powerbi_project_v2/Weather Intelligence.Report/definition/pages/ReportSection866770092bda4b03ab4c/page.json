@@ -4,5 +4,44 @@
   "displayName": "City Intelligence",
   "displayOption": "FitToPage",
   "height": 1080,
-  "width": 1920
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "FilterCityDrillthrough01",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "v2_dim_city"
+              }
+            },
+            "Property": "city"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "Pod",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_FilterCityDrillthrough01",
+        "boundFilter": "FilterCityDrillthrough01",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "v2_dim_city"
+              }
+            },
+            "Property": "city"
+          }
+        }
+      }
+    ]
+  }
 }

@@ -167,19 +167,32 @@ def build_gold_layer(cfg: PlatformConfig) -> dict[str, Path]:
     else:
         fa = pd.DataFrame()
 
-    # Build fact_forecast (matched against actuals only on exact (city_id, timestamp))
+    # Build fact_forecast (matched against observed hourly actuals only on exact (city_id, timestamp))
     if not f_df.empty:
         ff = f_df.merge(city_lookup, on=["city", "country"], how="inner")
+        ff = ff.drop_duplicates(
+            subset=["city_id", "forecast_target_time_utc", "forecast_generated_at_utc"],
+            keep="last",
+        ).copy()
         ts = pd.to_datetime(ff["forecast_target_time_utc"], utc=True)
         ff["date_key"] = ts.dt.strftime("%Y%m%d").astype(int)
         ff["time_key"] = (ts.dt.hour * 100).astype(int)
-        if not fw.empty:
-            actuals = fw[["city_id", "observation_time_utc", "temperature_c", "rain_mm"]].rename(
-                columns={
-                    "observation_time_utc": "forecast_target_time_utc",
-                    "temperature_c": "actual_temperature_c",
-                    "rain_mm": "actual_rain_mm",
-                }
+        observed_fw = (
+            fw[fw["record_type"].isin(["hourly_observed", "historical_backfill"])].copy()
+            if (not fw.empty and "record_type" in fw.columns)
+            else fw.copy()
+        )
+        if not observed_fw.empty:
+            actuals = (
+                observed_fw[["city_id", "observation_time_utc", "temperature_c", "rain_mm"]]
+                .drop_duplicates(subset=["city_id", "observation_time_utc"], keep="first")
+                .rename(
+                    columns={
+                        "observation_time_utc": "forecast_target_time_utc",
+                        "temperature_c": "actual_temperature_c",
+                        "rain_mm": "actual_rain_mm",
+                    }
+                )
             )
             ff = ff.merge(actuals, on=["city_id", "forecast_target_time_utc"], how="left")
             ff["temperature_error_c"] = ff["actual_temperature_c"] - ff["temperature_c"]

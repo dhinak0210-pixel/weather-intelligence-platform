@@ -157,3 +157,36 @@ def test_medallion_warehouse_alert_lifecycle_and_fastapi(tmp_path: Path) -> None
             assert client.get("/api/v1/data-quality").status_code == 200
     finally:
         app.dependency_overrides.clear()
+
+
+def test_fastapi_api_key_auth_and_rate_limiting(tmp_path: Path, monkeypatch) -> None:
+    from dataclasses import replace
+
+    cfg = replace(_make_cfg(tmp_path), api_key="test-secret-key", rate_limit_per_minute=3)
+    wh = WarehouseManager(database_url=cfg.database_url, cfg=cfg)
+    wh.load_gold_to_warehouse()
+
+    from api.main import _RATE_BUCKETS
+
+    _RATE_BUCKETS.clear()
+    app.dependency_overrides[get_warehouse] = lambda: wh
+    try:
+        with (
+            patch("api.main.WarehouseManager", return_value=wh),
+            patch("api.main.load_platform_config", return_value=cfg),
+            patch("api.routes.environmental.load_platform_config", return_value=cfg),
+        ):
+            client = TestClient(app)
+            # /health stays open even when API_KEY is enforced
+            assert client.get("/health").status_code == 200
+            # Missing / invalid X-API-Key -> 401
+            assert client.get("/api/v1/cities").status_code == 401
+            assert client.get("/api/v1/cities", headers={"X-API-Key": "wrong"}).status_code == 401
+            # Valid X-API-Key -> 200 (requests 1 and 2 of rate limit)
+            assert client.get("/api/v1/cities", headers={"X-API-Key": "test-secret-key"}).status_code == 200
+            # Request 3 within 60s -> 429 rate limited
+            resp_429 = client.get("/api/v1/cities", headers={"X-API-Key": "test-secret-key"})
+            assert resp_429.status_code == 429
+    finally:
+        _RATE_BUCKETS.clear()
+        app.dependency_overrides.clear()

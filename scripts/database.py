@@ -371,11 +371,20 @@ def record_ingestion_run(
     return int(cursor.lastrowid)
 
 
+_TABLE_COUNT_QUERIES = {
+    "cities": "SELECT COUNT(*) FROM cities",
+    "weather_readings": "SELECT COUNT(*) FROM weather_readings",
+    "air_quality_readings": "SELECT COUNT(*) FROM air_quality_readings",
+    "forecast": "SELECT COUNT(*) FROM forecast",
+    "alerts": "SELECT COUNT(*) FROM alerts",
+    "ingestion_runs": "SELECT COUNT(*) FROM ingestion_runs",
+}
+
+
 def get_table_counts(db_path: Path | None = None) -> dict[str, int]:
     """Return row counts for core tables."""
-    tables = ("cities", "weather_readings", "air_quality_readings", "forecast", "alerts", "ingestion_runs")
     with get_connection(db_path) as conn:
-        return {table: int(conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]) for table in tables}
+        return {table: int(conn.execute(sql).fetchone()[0]) for table, sql in _TABLE_COUNT_QUERIES.items()}
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "0912227f64544af6a289",
+  "name": "6ce5f600d3ae4bedb623",
   "position": {
     "x": 32,
     "y": 132,
@@ -90,14 +90,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "v2_data_quality_metrics"
+                      "Entity": "v2_fact_weather"
                     }
                   },
-                  "Property": "Data Availability Percentage"
+                  "Property": "Rainfall Total"
                 }
               },
-              "queryRef": "v2_data_quality_metrics.Data Availability Percentage",
-              "nativeQueryRef": "Data Availability Percentage"
+              "queryRef": "v2_fact_weather.Rainfall Total",
+              "nativeQueryRef": "Rainfall Total"
             }
           ]
         }

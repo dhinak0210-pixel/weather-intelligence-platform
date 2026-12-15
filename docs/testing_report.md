@@ -4,11 +4,11 @@
 
 - **Test Runner:** `pytest 8.4.2` (Python `3.14.4` on Ubuntu Linux `x86_64`)
 - **Pytest Command:** `.venv/bin/pytest -v`
-- **Pytest Result:** **27 / 27 tests PASSED (0 failed, 0 skipped)** in `5.24s` (covering all 19 V1 tests + 8 V2 Unit, Integration, Data Quality, and End-to-End tests)
-- **dbt Core Tests:** `dbt test` via `ghcr.io/dbt-labs/dbt-postgres:1.9.0` against live PostgreSQL 16 → **27 / 27 PASS (`0 errors`)**, plus `dbt seed` (`PASS=1`) and `dbt source freshness` (`PASS=3`)
-- **Linter & Formatter:** `.venv/bin/ruff check .` (`All checks passed!`) & `.venv/bin/ruff format --check .` (`75 files already formatted`)
-- **Static Security Analysis:** `.venv/bin/bandit -r ingestion storage warehouse analytics monitoring orchestration api -ll` → **0 issues identified** across `3,071` lines (`0` skipped `#nosec` lines)
-- **Infrastructure Static Validation:** `terraform fmt -check` & `terraform validate` in `infrastructure/terraform/modules` → **Success! The configuration is valid.** (Zero cloud resources applied)
+- **Pytest Result:** **30 / 30 tests PASSED (0 failed, 0 skipped)** (covering all 19 V1 tests + 11 V2 Unit, Integration, API Security, Data Quality, and End-to-End tests)
+- **dbt Core Tests:** `dbt seed` (`PASS=1`), `dbt source freshness` (`PASS=3`), `dbt run` (`9/9 OK`), `dbt test` (`27/27 PASS`, `0 errors`) via `ghcr.io/dbt-labs/dbt-postgres:1.9.0` against live PostgreSQL 16
+- **Linter & Formatter:** `.venv/bin/ruff check` & `ruff format --check` across `ingestion storage warehouse analytics orchestration monitoring api scripts tests` (`All checks passed!`)
+- **Static Security Analysis:** `.venv/bin/bandit -r ingestion storage warehouse analytics orchestration monitoring api scripts -ll` → **0 issues identified** across `5,240` lines (`0` skipped `#nosec` lines)
+- **Infrastructure Static Validation:** `terraform fmt -check -diff` & `terraform validate` in `infrastructure/terraform/modules` → **Success! The configuration is valid.** (Zero cloud resources applied)
 
 ---
 

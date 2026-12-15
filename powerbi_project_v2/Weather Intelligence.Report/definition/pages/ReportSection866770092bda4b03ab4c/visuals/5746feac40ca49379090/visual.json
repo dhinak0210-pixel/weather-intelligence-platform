@@ -1,8 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
-  "name": "b4160cfaceb04a7d9210",
+  "name": "5746feac40ca49379090",
   "position": {
-    "x": 1344,
+    "x": 1624,
     "y": 24,
     "z": 2000,
     "width": 260,
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "v2_dim_city"
+                      "Entity": "v2_dim_date"
                     }
                   },
-                  "Property": "city"
+                  "Property": "date"
                 }
               },
-              "queryRef": "v2_dim_city.city",
-              "nativeQueryRef": "city"
+              "queryRef": "v2_dim_date.date",
+              "nativeQueryRef": "date"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "mode": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dropdown'"
+                  "Value": "'Between'"
                 }
               }
             }
@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Select City'"
+                  "Value": "'Date Range'"
                 }
               }
             },
