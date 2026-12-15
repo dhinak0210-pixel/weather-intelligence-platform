@@ -1,0 +1,7 @@
+pollutant_code,pollutant_name,unit,who_24h_guideline
+PM2_5,Fine Particulate Matter (PM2.5),µg/m³,15.0
+PM10,Coarse Particulate Matter (PM10),µg/m³,45.0
+NO2,Nitrogen Dioxide (NO2),µg/m³,25.0
+O3,Ground-Level Ozone (O3),µg/m³,100.0
+CO,Carbon Monoxide (CO),µg/m³,4000.0
+SO2,Sulphur Dioxide (SO2),µg/m³,40.0

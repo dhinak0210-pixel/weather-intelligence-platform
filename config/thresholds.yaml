@@ -1,0 +1,67 @@
+# Configurable Alert, Risk Scoring, and Data Quality Thresholds
+alerts:
+  pm2_5:
+    low: 25.0
+    moderate: 35.5
+    high: 55.5
+    critical: 150.5
+    spike_pct_1h: 50.0
+  pm10:
+    low: 100.0
+    moderate: 155.0
+    high: 255.0
+    critical: 355.0
+  us_aqi:
+    moderate: 101.0
+    high: 151.0
+    critical: 201.0
+  rainfall_1h_mm:
+    low: 2.5
+    moderate: 7.5
+    high: 15.0
+    critical: 35.0
+  temperature_c:
+    heat_low: 35.0
+    heat_moderate: 38.0
+    heat_high: 40.0
+    heat_critical: 45.0
+    cold_low: 5.0
+    cold_moderate: 2.0
+    cold_high: 0.0
+    cold_critical: -10.0
+
+risk_scoring:
+  # Explainable composite risk score (0-100); NOT an official medical/government index
+  weights:
+    us_aqi: 0.35
+    pm2_5: 0.25
+    pm10: 0.15
+    temperature_extreme: 0.15
+    rainfall_anomaly: 0.10
+  bands:
+    low_max: 25.0
+    moderate_max: 50.0
+    high_max: 75.0
+    critical_max: 100.0
+
+anomaly_detection:
+  rolling_window_hours: 24
+  z_score_threshold: 2.5
+  iqr_multiplier: 1.5
+  min_observations: 12
+
+data_quality:
+  freshness_sla_minutes: 60
+  completeness_24h_min_hours: 18
+  valid_ranges:
+    temperature_c: [-60.0, 60.0]
+    apparent_temperature_c: [-70.0, 70.0]
+    relative_humidity_pct: [0.0, 100.0]
+    precipitation_mm: [0.0, 500.0]
+    rain_mm: [0.0, 500.0]
+    wind_speed_kmh: [0.0, 400.0]
+    wind_direction_deg: [0.0, 360.0]
+    pm2_5: [0.0, 2000.0]
+    pm10: [0.0, 4000.0]
+    us_aqi: [0.0, 1000.0]
+    european_aqi: [0.0, 1000.0]

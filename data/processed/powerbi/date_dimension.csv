@@ -1,0 +1,5 @@
+date_key,date,year,quarter,quarter_num,month,month_name,month_short,year_month,day,day_of_week,day_name,is_weekend,week_of_year
+20261213,2026-12-13,2026,Q4,4,12,December,Dec,2026-12,13,7,Sunday,1,50
+20261214,2026-12-14,2026,Q4,4,12,December,Dec,2026-12,14,1,Monday,0,51
+20261215,2026-12-15,2026,Q4,4,12,December,Dec,2026-12,15,2,Tuesday,0,51
+20261216,2026-12-16,2026,Q4,4,12,December,Dec,2026-12,16,3,Wednesday,0,51

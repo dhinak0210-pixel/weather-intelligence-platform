@@ -1,0 +1,53 @@
+name: Enterprise Weather Intelligence CI/CD
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  quality-test-build-security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Code Checkout
+        uses: actions/checkout@v4
+
+      - name: 2. Set up Python 3.12 & Install Dependencies
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 3. Linting (Ruff)
+        run: ruff check ingestion storage warehouse analytics orchestration monitoring api scripts tests
+
+      - name: 4. Formatting Verification (Ruff Format)
+        run: ruff format --check ingestion storage warehouse analytics orchestration monitoring api
+
+      - name: 5. Unit Tests
+        run: pytest tests/unit -v --junitxml=test-results/unit.xml
+
+      - name: 6. Integration Tests
+        run: pytest tests/integration -v --junitxml=test-results/integration.xml
+
+      - name: 7. Data Quality Tests
+        run: pytest tests/data_quality -v --junitxml=test-results/data_quality.xml
+
+      - name: 8. Docker Build Validation
+        run: docker build -t weather-intelligence-platform:ci .
+
+      - name: 9. Security Scan (Bandit)
+        run: bandit -r ingestion storage warehouse analytics orchestration monitoring api -ll
+
+      - name: 10. Upload Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-test-reports
+          path: test-results/

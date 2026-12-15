@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.1.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Live Weather and Air Quality Monitor"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5b9e1cc8-51f3-4ec6-b6ae-307a2aa96441"
+  }
+}

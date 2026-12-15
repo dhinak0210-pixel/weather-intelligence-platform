@@ -1,0 +1,6 @@
+pollutant_code,who_24h_guideline,us_moderate_threshold,us_unhealthy_threshold
+PM2_5,15.0,35.5,55.5
+PM10,45.0,155.0,255.0
+NO2,25.0,100.0,200.0
+O3,100.0,140.0,180.0
+SO2,40.0,75.0,185.0

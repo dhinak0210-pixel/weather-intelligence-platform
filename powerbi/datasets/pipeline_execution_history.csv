@@ -1,0 +1,4 @@
+run_id,started_at_utc,completed_at_utc,duration_seconds,status,successful_cities,failed_cities,records_processed,records_rejected,avg_api_latency_ms,overall_dq_score,notes
+9a477df8-750,2026-12-15T13:24:47Z,2026-12-15T13:24:56Z,8.85,SUCCESS,12,0,1908,0,284.07,100.0,
+63009aed-b06,2026-12-15T13:25:49Z,2026-12-15T13:26:02Z,13.63,SUCCESS,12,0,1908,0,484.98,100.0,
+b833c8a5-029,2026-12-15T13:33:33Z,2026-12-15T13:33:42Z,8.88,SUCCESS,12,0,2328,0,285.29,100.0,

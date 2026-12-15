@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "6b46ff77e069d86c7aa5",
+  "position": {
+    "x": 776,
+    "y": 656,
+    "z": 7000,
+    "width": 1112,
+    "height": 392,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cities"
+                    }
+                  },
+                  "Property": "city"
+                }
+              },
+              "queryRef": "cities.city",
+              "nativeQueryRef": "city"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast"
+                    }
+                  },
+                  "Property": "forecast_time_utc"
+                }
+              },
+              "queryRef": "forecast.forecast_time_utc",
+              "nativeQueryRef": "forecast_time_utc"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast"
+                    }
+                  },
+                  "Property": "forecast_temperature_c"
+                }
+              },
+              "queryRef": "forecast.forecast_temperature_c",
+              "nativeQueryRef": "forecast_temperature_c"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast"
+                    }
+                  },
+                  "Property": "actual_temperature_c"
+                }
+              },
+              "queryRef": "forecast.actual_temperature_c",
+              "nativeQueryRef": "actual_temperature_c"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast"
+                    }
+                  },
+                  "Property": "temperature_error_c"
+                }
+              },
+              "queryRef": "forecast.temperature_error_c",
+              "nativeQueryRef": "temperature_error_c"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forecast"
+                    }
+                  },
+                  "Property": "abs_temperature_error_c"
+                }
+              },
+              "queryRef": "forecast.abs_temperature_error_c",
+              "nativeQueryRef": "abs_temperature_error_c"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Forecast vs Actual Comparison Log'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

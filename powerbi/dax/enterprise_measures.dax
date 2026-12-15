@@ -1,0 +1,285 @@
+// ============================================================================
+// Enterprise DAX Measures — Weather Intelligence & Environmental Risk Platform
+// Tables: dim_city, dim_date, dim_time, dim_pollutant,
+//         fact_weather, fact_air_quality, fact_forecast,
+//         fact_environmental_alerts, environmental_risk_metrics,
+//         data_quality_metrics, pipeline_execution_history
+// ============================================================================
+
+// --- CORE KPIs (11) ---
+
+Latest US AQI =
+AVERAGEX(
+    VALUES(dim_city[city_id]),
+    VAR _MaxTS =
+        CALCULATE(
+            MAX(fact_air_quality[observation_time_utc]),
+            REMOVEFILTERS(dim_date)
+        )
+    RETURN
+        CALCULATE(
+            AVERAGE(fact_air_quality[us_aqi]),
+            REMOVEFILTERS(dim_date),
+            fact_air_quality[observation_time_utc] = _MaxTS
+        )
+)
+
+Latest European AQI =
+AVERAGEX(
+    VALUES(dim_city[city_id]),
+    VAR _MaxTS =
+        CALCULATE(
+            MAX(fact_air_quality[observation_time_utc]),
+            REMOVEFILTERS(dim_date)
+        )
+    RETURN
+        CALCULATE(
+            AVERAGE(fact_air_quality[european_aqi]),
+            REMOVEFILTERS(dim_date),
+            fact_air_quality[observation_time_utc] = _MaxTS
+        )
+)
+
+Average PM2.5 =
+AVERAGE(fact_air_quality[pm2_5])
+
+Average PM10 =
+AVERAGE(fact_air_quality[pm10])
+
+Average Temperature =
+AVERAGEX(
+    VALUES(dim_city[city_id]),
+    VAR _MaxTS =
+        CALCULATE(
+            MAX(fact_weather[observation_time_utc]),
+            REMOVEFILTERS(dim_date)
+        )
+    RETURN
+        CALCULATE(
+            AVERAGE(fact_weather[temperature_c]),
+            REMOVEFILTERS(dim_date),
+            fact_weather[observation_time_utc] = _MaxTS
+        )
+)
+
+Rainfall Total =
+COALESCE(
+    CALCULATE(
+        SUM(fact_weather[rain_mm]),
+        fact_weather[record_type] IN {"hourly_observed", "historical_backfill"}
+    ),
+    0
+)
+
+Total Active Alerts =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(fact_environmental_alerts),
+        fact_environmental_alerts[status] IN {"OPEN", "ACKNOWLEDGED", "ESCALATED"}
+    ),
+    0
+)
+
+Highest Risk City =
+VAR _Ranked =
+    TOPN(
+        1,
+        VALUES(dim_city[city]),
+        CALCULATE(MAX(environmental_risk_metrics[composite_risk_score])),
+        DESC,
+        dim_city[city],
+        ASC
+    )
+RETURN
+    MAXX(_Ranked, dim_city[city])
+
+Monitored Cities =
+DISTINCTCOUNT(dim_city[city_id])
+
+Data Freshness =
+VAR _LatestObs = MAX(fact_weather[observation_time_utc])
+VAR _AgeMinutes = DATEDIFF(_LatestObs, UTCNOW(), MINUTE)
+RETURN
+    IF(
+        ISBLANK(_LatestObs),
+        "No Data",
+        IF(_AgeMinutes <= 60, "Fresh (" & _AgeMinutes & "m ago)", "Stale (" & _AgeMinutes & "m ago)")
+    )
+
+Data Quality Score =
+VAR _LatestCheck = MAX(data_quality_metrics[checked_at_utc])
+RETURN
+    CALCULATE(
+        AVERAGE(data_quality_metrics[overall_dq_score]),
+        data_quality_metrics[checked_at_utc] = _LatestCheck
+    )
+
+// --- ADVANCED DAX (14) ---
+
+PM2.5 24-Hour Rolling Average =
+AVERAGEX(
+    VALUES(dim_city[city_id]),
+    VAR _LatestTS =
+        CALCULATE(
+            MAX(fact_air_quality[observation_time_utc]),
+            REMOVEFILTERS(dim_date)
+        )
+    VAR _StartTS = _LatestTS - (23 / 24)
+    RETURN
+        CALCULATE(
+            AVERAGE(fact_air_quality[pm2_5]),
+            REMOVEFILTERS(dim_date),
+            fact_air_quality[observation_time_utc] >= _StartTS,
+            fact_air_quality[observation_time_utc] <= _LatestTS
+        )
+)
+
+PM2.5 7-Day Rolling Average =
+AVERAGEX(
+    VALUES(dim_city[city_id]),
+    VAR _LatestTS =
+        CALCULATE(
+            MAX(fact_air_quality[observation_time_utc]),
+            REMOVEFILTERS(dim_date)
+        )
+    VAR _StartTS = _LatestTS - 7
+    RETURN
+        CALCULATE(
+            AVERAGE(fact_air_quality[pm2_5]),
+            REMOVEFILTERS(dim_date),
+            fact_air_quality[observation_time_utc] >= _StartTS,
+            fact_air_quality[observation_time_utc] <= _LatestTS
+        )
+)
+
+PM2.5 Month-over-Month Change =
+VAR _CurrentPM = [Average PM2.5]
+VAR _PrevMonthPM =
+    CALCULATE(
+        [Average PM2.5],
+        PREVIOUSMONTH(dim_date[date])
+    )
+RETURN
+    IF(
+        NOT ISBLANK(_CurrentPM) && NOT ISBLANK(_PrevMonthPM) && _PrevMonthPM <> 0,
+        DIVIDE(_CurrentPM - _PrevMonthPM, _PrevMonthPM),
+        BLANK()
+    )
+
+Temperature YoY Change =
+VAR _CurrentTemp = AVERAGE(fact_weather[temperature_c])
+VAR _PrevYearTemp =
+    CALCULATE(
+        AVERAGE(fact_weather[temperature_c]),
+        SAMEPERIODLASTYEAR(dim_date[date])
+    )
+RETURN
+    IF(
+        NOT ISBLANK(_CurrentTemp) && NOT ISBLANK(_PrevYearTemp),
+        _CurrentTemp - _PrevYearTemp,
+        BLANK()
+    )
+
+Daily Rainfall =
+COALESCE(
+    CALCULATE(
+        SUM(fact_weather[rain_mm]),
+        fact_weather[record_type] IN {"hourly_observed", "historical_backfill"}
+    ),
+    0
+)
+
+Forecast MAE =
+AVERAGEX(
+    FILTER(
+        fact_forecast,
+        NOT ISBLANK(fact_forecast[abs_temperature_error_c])
+    ),
+    fact_forecast[abs_temperature_error_c]
+)
+
+Forecast RMSE =
+VAR _Matched =
+    FILTER(
+        fact_forecast,
+        NOT ISBLANK(fact_forecast[temperature_error_c])
+    )
+VAR _MSE = AVERAGEX(_Matched, POWER(fact_forecast[temperature_error_c], 2))
+RETURN
+    IF(NOT ISBLANK(_MSE), SQRT(_MSE), BLANK())
+
+Forecast Bias =
+AVERAGEX(
+    FILTER(
+        fact_forecast,
+        NOT ISBLANK(fact_forecast[temperature_error_c])
+    ),
+    fact_forecast[temperature_error_c]
+)
+
+Environmental Risk Score =
+AVERAGE(environmental_risk_metrics[composite_risk_score])
+
+Pollution Rank by City =
+IF(
+    HASONEVALUE(dim_city[city]),
+    RANKX(
+        ALLSELECTED(dim_city[city]),
+        [Latest US AQI],
+        ,
+        DESC,
+        DENSE
+    ),
+    BLANK()
+)
+
+Active Alert Severity =
+VAR _Crit = CALCULATE(COUNTROWS(fact_environmental_alerts), fact_environmental_alerts[status] IN {"OPEN", "ACKNOWLEDGED", "ESCALATED"}, fact_environmental_alerts[severity] = "Critical")
+VAR _High = CALCULATE(COUNTROWS(fact_environmental_alerts), fact_environmental_alerts[status] IN {"OPEN", "ACKNOWLEDGED", "ESCALATED"}, fact_environmental_alerts[severity] = "High")
+RETURN
+    SWITCH(
+        TRUE(),
+        _Crit > 0, "Critical (" & _Crit & ")",
+        _High > 0, "High (" & _High & ")",
+        [Total Active Alerts] > 0, "Moderate/Low (" & [Total Active Alerts] & ")",
+        "Normal"
+    )
+
+Previous Period Comparison =
+VAR _CurAQI = [Latest US AQI]
+VAR _PrevAQI =
+    CALCULATE(
+        AVERAGE(fact_air_quality[us_aqi]),
+        DATEADD(dim_date[date], -1, DAY)
+    )
+RETURN
+    IF(NOT ISBLANK(_CurAQI) && NOT ISBLANK(_PrevAQI), _CurAQI - _PrevAQI, BLANK())
+
+Last Successful Ingestion =
+CALCULATE(
+    MAX(pipeline_execution_history[completed_at_utc]),
+    pipeline_execution_history[status] IN {"SUCCESS", "PARTIAL"}
+)
+
+Data Availability Percentage =
+VAR _LatestCheck = MAX(data_quality_metrics[checked_at_utc])
+RETURN
+    CALCULATE(
+        AVERAGE(data_quality_metrics[completeness_score]),
+        data_quality_metrics[checked_at_utc] = _LatestCheck
+    )
+
+// --- FIELD PARAMETER & DYNAMIC TITLES ---
+
+// Field Parameter Table (Modeling -> New Table):
+// MetricParameter = {
+//     ("US AQI", NAMEOF([Latest US AQI]), 0),
+//     ("PM2.5 (24h)", NAMEOF([PM2.5 24-Hour Rolling Average]), 1),
+//     ("Risk Score", NAMEOF([Environmental Risk Score]), 2)
+// }
+
+Dynamic Overview Title =
+VAR _City = SELECTEDVALUE(dim_city[city], "All 12 Global Cities")
+VAR _TopCity = [Highest Risk City]
+RETURN
+    "Environmental Risk Overview — " & _City & " (Highest Risk: " & COALESCE(_TopCity, "N/A") & ")"

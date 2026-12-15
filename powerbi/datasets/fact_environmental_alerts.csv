@@ -1,0 +1,18 @@
+alert_id,city_id,date_key,metric,current_value,threshold_value,severity,status,acknowledged,acknowledged_by,root_cause,triggered_at_utc,last_seen_at_utc,resolved_at_utc,city,country,region
+1,1,20261215,HIGH_PM2_5,285.0,150.5,Critical,OPEN,False,,PM2.5 285.0 >= 150.5,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Beijing,China,East Asia
+2,1,20261215,HIGH_PM10,287.8,255.0,High,OPEN,False,,PM10 287.8 >= 255.0,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Beijing,China,East Asia
+3,1,20261215,HIGH_US_AQI,194.0,151.0,High,OPEN,False,,US AQI 194 >= 151.0,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Beijing,China,East Asia
+4,1,20261215,EXTREME_COLD,-7.0,0.0,High,OPEN,False,,Low temp -7.0°C,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Beijing,China,East Asia
+5,1,20261215,POLLUTION_SPIKE,191.9,55.3,High,OPEN,False,,Sudden 1h PM2.5 spike from 55.3 to 191.9 µg/m³ (+247.0%),2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Beijing,China,East Asia
+6,5,20261215,HIGH_PM2_5,68.9,55.5,High,OPEN,False,,PM2.5 68.9 >= 55.5,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Delhi,India,South Asia
+7,5,20261215,HIGH_US_AQI,158.0,151.0,High,OPEN,False,,US AQI 158 >= 151.0,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Delhi,India,South Asia
+8,5,20261215,POLLUTION_SPIKE,53.1,21.2,High,OPEN,False,,Sudden 1h PM2.5 spike from 21.2 to 53.1 µg/m³ (+150.5%),2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Delhi,India,South Asia
+9,6,20261215,HIGH_PM2_5,43.9,35.5,Moderate,OPEN,False,,PM2.5 43.9 >= 35.5,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Mumbai,India,South Asia
+10,6,20261215,HIGH_US_AQI,199.0,151.0,High,OPEN,False,,US AQI 199 >= 151.0,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Mumbai,India,South Asia
+11,7,20261215,HIGH_PM2_5,27.4,25.0,Low,OPEN,False,,PM2.5 27.4 >= 25.0,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Tokyo,Japan,East Asia
+12,8,20261215,HIGH_PM2_5,101.7,55.5,High,OPEN,False,,PM2.5 101.7 >= 55.5,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Lahore,Pakistan,South Asia
+13,8,20261215,HIGH_PM10,104.5,100.0,Low,OPEN,False,,PM10 104.5 >= 100.0,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Lahore,Pakistan,South Asia
+14,8,20261215,HIGH_US_AQI,166.0,151.0,High,OPEN,False,,US AQI 166 >= 151.0,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Lahore,Pakistan,South Asia
+15,8,20261215,POLLUTION_SPIKE,71.5,41.4,Moderate,OPEN,False,,Sudden 1h PM2.5 spike from 41.4 to 71.5 µg/m³ (+72.7%),2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Lahore,Pakistan,South Asia
+16,10,20261215,HIGH_PM2_5,26.5,25.0,Low,OPEN,False,,PM2.5 26.5 >= 25.0,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Dubai,United Arab Emirates,Middle East
+17,10,20261215,HIGH_US_AQI,101.0,101.0,Moderate,OPEN,False,,US AQI 101 >= 101.0,2026-12-15 13:24:58+00:00,2026-12-15 13:33:44+00:00,,Dubai,United Arab Emirates,Middle East

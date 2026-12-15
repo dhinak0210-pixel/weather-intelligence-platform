@@ -1,0 +1,33 @@
+platform:
+  name: "Enterprise Weather Intelligence & Environmental Risk Analytics Platform"
+  version: "2.0.0"
+  environment: "development"
+
+apis:
+  weather_url: "https://api.open-meteo.com/v1/forecast"
+  air_quality_url: "https://air-quality-api.open-meteo.com/v1/air-quality"
+  timeout_seconds: 15
+  max_retries: 3
+  backoff_factor: 1.5
+  past_days: 2
+  forecast_days: 2
+  rate_limit_sleep_seconds: 0.15
+
+storage:
+  bronze_dir: "storage/bronze"
+  silver_dir: "storage/silver"
+  gold_dir: "storage/gold"
+  archive_dir: "storage/archive"
+  powerbi_dir: "powerbi/datasets"
+
+warehouse:
+  # PostgreSQL primary warehouse (host port 5433 avoids collision with existing local 5432 services)
+  postgres_host: "localhost"
+  postgres_port: 5433
+  postgres_db: "weather_intelligence"
+  postgres_user: "weather_app"
+  sqlite_fallback_path: "db/weather_v2.db"
+
+orchestration:
+  schedule_interval_minutes: 15
+  archive_retention_days: 30

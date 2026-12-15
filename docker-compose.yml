@@ -1,0 +1,48 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: weather_platform_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-weather_intelligence}
+      POSTGRES_USER: ${POSTGRES_USER:-weather_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-weather_dev_pass}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - weather_pg_data:/var/lib/postgresql/data
+      - ./warehouse/schemas/001_init_schemas.sql:/docker-entrypoint-initdb.d/001_init_schemas.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-weather_app} -d ${POSTGRES_DB:-weather_intelligence}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    mem_limit: 384m
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: weather_platform_api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-weather_intelligence}
+      POSTGRES_USER: ${POSTGRES_USER:-weather_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-weather_dev_pass}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-weather_app}:${POSTGRES_PASSWORD:-weather_dev_pass}@postgres:5432/${POSTGRES_DB:-weather_intelligence}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - ./storage:/app/storage
+      - ./powerbi/datasets:/app/powerbi/datasets
+      - ./docs:/app/docs
+    mem_limit: 512m
+    profiles:
+      - full
+
+volumes:
+  weather_pg_data:

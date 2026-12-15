@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_cities
+    description: "Cleaned geographical dimension of monitored global cities."
+    columns:
+      - name: city_id
+        tests: [unique, not_null]
+      - name: city
+        tests: [not_null]
+      - name: country
+        tests: [not_null]
+
+  - name: stg_weather_observations
+    description: "Staged meteorological observations with standardized UTC timestamps."
+    columns:
+      - name: weather_id
+        tests: [unique, not_null]
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_cities')
+              field: city_id
+      - name: record_type
+        tests:
+          - accepted_values:
+              values: ['current', 'hourly_observed', 'historical_backfill']
+
+  - name: stg_air_quality_observations
+    description: "Staged air quality telemetry with standardized US EPA & EEA AQI categories."
+    columns:
+      - name: aq_id
+        tests: [unique, not_null]
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_cities')
+              field: city_id
+      - name: us_aqi_category_calc
+        tests:
+          - accepted_values:
+              values: ['Good', 'Moderate', 'Unhealthy for Sensitive Groups', 'Unhealthy', 'Very Unhealthy', 'Hazardous', 'Unknown']
+
+  - name: stg_weather_forecasts
+    description: "Staged weather forecasts preserving forecast issue time, target time, and lead time."
+    columns:
+      - name: forecast_id
+        tests: [unique, not_null]
+      - name: city_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_cities')
+              field: city_id

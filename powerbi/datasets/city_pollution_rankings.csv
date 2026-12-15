@@ -1,0 +1,13 @@
+city_id,city,country,observation_time_utc,us_aqi,european_aqi,pm2_5,pm10,us_aqi_category,pollution_rank
+6,Mumbai,India,2026-12-15T13:00:00Z,199.0,70.0,43.9,51.6,Unhealthy,1
+1,Beijing,China,2026-12-15T13:00:00Z,194.0,158.0,285.0,287.8,Unhealthy,2
+8,Lahore,Pakistan,2026-12-15T13:00:00Z,166.0,85.0,101.7,104.5,Unhealthy,3
+5,Delhi,India,2026-12-15T13:00:00Z,158.0,69.0,68.9,69.4,Unhealthy,4
+10,Dubai,United Arab Emirates,2026-12-15T13:00:00Z,101.0,47.0,26.5,51.9,Unhealthy for Sensitive Groups,5
+2,Bengaluru,India,2026-12-15T13:00:00Z,81.0,43.0,19.5,20.4,Moderate,6
+4,Coimbatore,India,2026-12-15T13:00:00Z,68.0,41.0,16.9,18.0,Moderate,7
+3,Chennai,India,2026-12-15T13:00:00Z,61.0,27.0,8.6,11.8,Moderate,8
+7,Tokyo,Japan,2026-12-15T13:00:00Z,60.0,65.0,27.4,28.8,Moderate,9
+9,Singapore,Singapore,2026-12-15T13:00:00Z,59.0,41.0,8.0,9.3,Moderate,10
+12,New York,United States,2026-12-15T13:00:00Z,49.0,57.0,15.1,15.5,Good,11
+11,London,United Kingdom,2026-12-15T13:00:00Z,0.0,0.0,0.0,0.0,Good,12

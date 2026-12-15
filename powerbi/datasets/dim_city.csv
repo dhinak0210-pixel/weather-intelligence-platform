@@ -1,0 +1,13 @@
+city_id,city,country,region,latitude,longitude,timezone,population_tier
+1,Beijing,China,East Asia,39.9075,116.3972,Asia/Shanghai,megacity
+2,Bengaluru,India,South Asia,12.9716,77.5946,Asia/Kolkata,megacity
+3,Chennai,India,South Asia,13.0827,80.2707,Asia/Kolkata,metro
+4,Coimbatore,India,South Asia,11.0168,76.9558,Asia/Kolkata,tier_2
+5,Delhi,India,South Asia,28.6139,77.209,Asia/Kolkata,megacity
+6,Mumbai,India,South Asia,19.0761,72.8775,Asia/Kolkata,megacity
+7,Tokyo,Japan,East Asia,35.6895,139.6917,Asia/Tokyo,megacity
+8,Lahore,Pakistan,South Asia,31.5497,74.3436,Asia/Karachi,megacity
+9,Singapore,Singapore,Southeast Asia,1.3521,103.8198,Asia/Singapore,metro
+10,Dubai,United Arab Emirates,Middle East,25.2048,55.2708,Asia/Dubai,metro
+11,London,United Kingdom,Europe,51.5074,-0.1278,Europe/London,megacity
+12,New York,United States,North America,40.7128,-74.006,America/New_York,megacity

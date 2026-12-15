@@ -1,0 +1,300 @@
+// ============================================================================
+// DAX Measures for Live Weather & Air Quality Monitor
+// Star Schema Relationships:
+//   cities[city_id]         1 -> * weather_readings[city_id]
+//   cities[city_id]         1 -> * air_quality_readings[city_id]
+//   cities[city_id]         1 -> * forecast[city_id]
+//   cities[city_id]         1 -> * alerts[city_id]
+//   date_dimension[date_key] 1 -> * weather_readings[date_key]
+//   date_dimension[date_key] 1 -> * air_quality_readings[date_key]
+//   date_dimension[date_key] 1 -> * forecast[date_key]
+//   date_dimension[date_key] 1 -> * alerts[date_key]
+// ============================================================================
+
+// 1. Latest AQI by City
+Latest AQI by City =
+AVERAGEX(
+    VALUES(cities[city_id]),
+    VAR _MaxTS =
+        CALCULATE(
+            MAX(air_quality_readings[observation_time_utc]),
+            REMOVEFILTERS(date_dimension)
+        )
+    RETURN
+        CALCULATE(
+            AVERAGE(air_quality_readings[us_aqi]),
+            REMOVEFILTERS(date_dimension),
+            air_quality_readings[observation_time_utc] = _MaxTS
+        )
+)
+
+// 2. Average PM2.5 (24h)
+Average PM2.5 (24h) =
+AVERAGEX(
+    VALUES(cities[city_id]),
+    VAR _LatestTS =
+        CALCULATE(
+            MAX(air_quality_readings[observation_time_utc]),
+            REMOVEFILTERS(date_dimension)
+        )
+    VAR _StartTS = _LatestTS - (23 / 24)
+    RETURN
+        CALCULATE(
+            AVERAGE(air_quality_readings[pm2_5]),
+            REMOVEFILTERS(date_dimension),
+            air_quality_readings[observation_time_utc] >= _StartTS,
+            air_quality_readings[observation_time_utc] <= _LatestTS
+        )
+)
+
+// 3. Average PM10 (24h)
+Average PM10 (24h) =
+AVERAGEX(
+    VALUES(cities[city_id]),
+    VAR _LatestTS =
+        CALCULATE(
+            MAX(air_quality_readings[observation_time_utc]),
+            REMOVEFILTERS(date_dimension)
+        )
+    VAR _StartTS = _LatestTS - (23 / 24)
+    RETURN
+        CALCULATE(
+            AVERAGE(air_quality_readings[pm10]),
+            REMOVEFILTERS(date_dimension),
+            air_quality_readings[observation_time_utc] >= _StartTS,
+            air_quality_readings[observation_time_utc] <= _LatestTS
+        )
+)
+
+// 4. Average Temperature (Latest observation across selected cities, or filtered period mean)
+Average Temperature =
+AVERAGEX(
+    VALUES(cities[city_id]),
+    VAR _LatestTS =
+        CALCULATE(
+            MAX(weather_readings[observation_time_utc]),
+            REMOVEFILTERS(date_dimension)
+        )
+    RETURN
+        CALCULATE(
+            AVERAGE(weather_readings[temperature_c]),
+            REMOVEFILTERS(date_dimension),
+            weather_readings[observation_time_utc] = _LatestTS
+        )
+)
+
+// 5. Temperature Trend (Latest temperature minus observation ~24 hours prior)
+Temperature Trend =
+AVERAGEX(
+    VALUES(cities[city_id]),
+    VAR _LatestTS =
+        CALCULATE(
+            MAX(weather_readings[observation_time_utc]),
+            REMOVEFILTERS(date_dimension)
+        )
+    VAR _LatestTemp =
+        CALCULATE(
+            AVERAGE(weather_readings[temperature_c]),
+            REMOVEFILTERS(date_dimension),
+            weather_readings[observation_time_utc] = _LatestTS
+        )
+    VAR _Target24hAgo = _LatestTS - 1
+    VAR _PrevTS =
+        CALCULATE(
+            MAX(weather_readings[observation_time_utc]),
+            REMOVEFILTERS(date_dimension),
+            weather_readings[observation_time_utc] >= _Target24hAgo - (2 / 24),
+            weather_readings[observation_time_utc] <= _Target24hAgo + (2 / 24)
+        )
+    VAR _PrevTemp =
+        IF(
+            NOT ISBLANK(_PrevTS),
+            CALCULATE(
+                AVERAGE(weather_readings[temperature_c]),
+                REMOVEFILTERS(date_dimension),
+                weather_readings[observation_time_utc] = _PrevTS
+            )
+        )
+    RETURN
+        IF(NOT ISBLANK(_LatestTemp) && NOT ISBLANK(_PrevTemp), _LatestTemp - _PrevTemp, BLANK())
+)
+
+// 6. Rainfall Total (24h) — Uses hourly_observed only to avoid double-counting 15-min snapshots
+Rainfall Total (24h) =
+SUMX(
+    VALUES(cities[city_id]),
+    VAR _LatestHourlyTS =
+        CALCULATE(
+            MAX(weather_readings[observation_time_utc]),
+            REMOVEFILTERS(date_dimension),
+            weather_readings[record_type] = "hourly_observed"
+        )
+    VAR _StartTS = _LatestHourlyTS - (23 / 24)
+    RETURN
+        CALCULATE(
+            SUM(weather_readings[rain_mm]),
+            REMOVEFILTERS(date_dimension),
+            weather_readings[record_type] = "hourly_observed",
+            weather_readings[observation_time_utc] >= _StartTS,
+            weather_readings[observation_time_utc] <= _LatestHourlyTS
+        )
+)
+
+// 7. Forecast Error (Mean Absolute Temperature Error in °C where actuals exist)
+Forecast Error =
+VAR _MatchedRows =
+    FILTER(
+        forecast,
+        NOT ISBLANK(forecast[forecast_temperature_c])
+            && NOT ISBLANK(
+                LOOKUPVALUE(
+                    weather_readings[temperature_c],
+                    weather_readings[city_id], forecast[city_id],
+                    weather_readings[observation_time_utc], forecast[forecast_time_utc]
+                )
+            )
+    )
+RETURN
+    AVERAGEX(
+        _MatchedRows,
+        ABS(
+            LOOKUPVALUE(
+                weather_readings[temperature_c],
+                weather_readings[city_id], forecast[city_id],
+                weather_readings[observation_time_utc], forecast[forecast_time_utc]
+            ) - forecast[forecast_temperature_c]
+        )
+    )
+
+// 8. Active Alerts
+Active Alerts =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(alerts),
+        alerts[status] = "ACTIVE"
+    ),
+    0
+)
+
+// 9. Worst AQI City
+Worst AQI City =
+VAR _CityScores =
+    ADDCOLUMNS(
+        VALUES(cities[city]),
+        "@LatestAQI", [Latest AQI by City]
+    )
+VAR _TopCity =
+    TOPN(
+        1,
+        FILTER(_CityScores, NOT ISBLANK([@LatestAQI])),
+        [@LatestAQI], DESC,
+        cities[city], ASC
+    )
+RETURN
+    MAXX(_TopCity, cities[city])
+
+// 10. Total Monitored Cities
+Total Monitored Cities =
+DISTINCTCOUNT(cities[city_id])
+
+// 11. Highest PM2.5 City
+Highest PM2.5 City =
+VAR _CityPM25 =
+    ADDCOLUMNS(
+        VALUES(cities[city]),
+        "@LatestPM25",
+            VAR _MaxTS =
+                CALCULATE(
+                    MAX(air_quality_readings[observation_time_utc]),
+                    REMOVEFILTERS(date_dimension)
+                )
+            RETURN
+                CALCULATE(
+                    AVERAGE(air_quality_readings[pm2_5]),
+                    REMOVEFILTERS(date_dimension),
+                    air_quality_readings[observation_time_utc] = _MaxTS
+                )
+    )
+VAR _TopCity =
+    TOPN(
+        1,
+        FILTER(_CityPM25, NOT ISBLANK([@LatestPM25])),
+        [@LatestPM25], DESC,
+        cities[city], ASC
+    )
+RETURN
+    MAXX(_TopCity, cities[city])
+
+// 12. Daily Rainfall (Respects active date_dimension filter context; hourly_observed only)
+Daily Rainfall =
+COALESCE(
+    CALCULATE(
+        SUM(weather_readings[rain_mm]),
+        weather_readings[record_type] = "hourly_observed"
+    ),
+    0
+)
+
+// 13. AQI Category (US EPA Standard based on Latest AQI by City)
+AQI Category =
+VAR _AQI = [Latest AQI by City]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(_AQI), "Unknown",
+        _AQI <= 50, "Good",
+        _AQI <= 100, "Moderate",
+        _AQI <= 150, "Unhealthy for Sensitive Groups",
+        _AQI <= 200, "Unhealthy",
+        _AQI <= 300, "Very Unhealthy",
+        "Hazardous"
+    )
+
+// 14. Last Successful Refresh
+Last Successful Refresh =
+CALCULATE(
+    MAX(ingestion_runs[end_time_utc]),
+    ingestion_runs[status] IN {"SUCCESS", "PARTIAL"}
+)
+
+// ============================================================================
+// Supporting Helper Measures (Optional / Visual Aids)
+// ============================================================================
+
+// Critical Alerts Count (Page 4 KPI)
+Critical Alerts =
+COALESCE(
+    CALCULATE(
+        COUNTROWS(alerts),
+        alerts[status] = "ACTIVE",
+        alerts[severity] = "Critical"
+    ),
+    0
+)
+
+// Selected Pollutant Metric (for Page 1 Metric Selector)
+// Requires disconnected slicer table: MetricSelector = DATATABLE("Metric", STRING, {{"US AQI"}, {"PM2.5"}, {"PM10"}})
+Selected Air Quality Metric =
+VAR _Choice = SELECTEDVALUE(MetricSelector[Metric], "US AQI")
+RETURN
+    SWITCH(
+        _Choice,
+        "PM2.5", [Average PM2.5 (24h)],
+        "PM10", [Average PM10 (24h)],
+        [Latest AQI by City]
+    )
+
+// AQI Marker Color Hex (for Map & KPI Conditional Formatting)
+AQI Status Color =
+VAR _AQI = [Latest AQI by City]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(_AQI), "#64748B",
+        _AQI <= 50, "#10B981",
+        _AQI <= 100, "#F59E0B",
+        _AQI <= 150, "#F97316",
+        _AQI <= 200, "#EF4444",
+        _AQI <= 300, "#8B5CF6",
+        "#7F1D1D"
+    )

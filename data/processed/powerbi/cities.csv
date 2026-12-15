@@ -1,0 +1,12 @@
+city_id,city,country,region,latitude,longitude,timezone,created_at_utc
+8,Beijing,China,East Asia,39.9075,116.3972,Asia/Shanghai,2026-12-15T12:20:15Z
+5,Bengaluru,India,South Asia,12.9716,77.5946,Asia/Kolkata,2026-12-15T12:20:15Z
+3,Chennai,India,South Asia,13.0827,80.2707,Asia/Kolkata,2026-12-15T12:20:15Z
+1,Coimbatore,India,South Asia,11.0168,76.9558,Asia/Kolkata,2026-12-15T12:20:15Z
+2,Delhi,India,South Asia,28.6139,77.209,Asia/Kolkata,2026-12-15T12:20:15Z
+4,Mumbai,India,South Asia,19.0761,72.8775,Asia/Kolkata,2026-12-15T12:20:15Z
+9,Tokyo,Japan,East Asia,35.6895,139.6917,Asia/Tokyo,2026-12-15T12:20:15Z
+11,Lahore,Pakistan,South Asia,31.5497,74.3436,Asia/Karachi,2026-12-15T12:20:15Z
+10,Dubai,United Arab Emirates,Middle East,25.2048,55.2708,Asia/Dubai,2026-12-15T12:20:15Z
+6,London,United Kingdom,Europe,51.5074,-0.1278,Europe/London,2026-12-15T12:20:15Z
+7,New York,United States,North America,40.7128,-74.006,America/New_York,2026-12-15T12:20:15Z

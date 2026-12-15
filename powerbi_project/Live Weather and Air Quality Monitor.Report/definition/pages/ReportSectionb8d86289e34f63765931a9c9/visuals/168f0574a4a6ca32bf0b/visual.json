@@ -1,0 +1,133 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "168f0574a4a6ca32bf0b",
+  "position": {
+    "x": 32,
+    "y": 672,
+    "z": 6000,
+    "width": 1080,
+    "height": 376,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "air_quality_readings"
+                    }
+                  },
+                  "Property": "observation_time_utc"
+                }
+              },
+              "queryRef": "air_quality_readings.observation_time_utc",
+              "nativeQueryRef": "observation_time_utc"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "air_quality_readings"
+                        }
+                      },
+                      "Property": "pm2_5"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(air_quality_readings.pm2_5)",
+              "nativeQueryRef": "PM2.5 (\u00b5g/m\u00b3)"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "air_quality_readings"
+                        }
+                      },
+                      "Property": "pm10"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Avg(air_quality_readings.pm10)",
+              "nativeQueryRef": "PM10 (\u00b5g/m\u00b3)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "air_quality_readings"
+                    }
+                  },
+                  "Property": "Latest AQI by City"
+                }
+              },
+              "queryRef": "air_quality_readings.Latest AQI by City",
+              "nativeQueryRef": "Latest AQI by City"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pollution Trends (PM2.5, PM10, US AQI)'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

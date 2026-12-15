@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: warehouse_analytics
+    schema: analytics
+    description: "Core star-schema warehouse tables loaded by the Python Medallion pipeline."
+    tables:
+      - name: dim_city
+        description: "Verified geographical city dimension."
+      - name: dim_date
+        description: "Continuous UTC calendar dimension."
+      - name: fact_weather
+        description: "Normalized meteorological observations."
+        loaded_at_field: ingested_at_utc
+        freshness:
+          warn_after: {count: 60, period: minute}
+          error_after: {count: 180, period: minute}
+      - name: fact_air_quality
+        description: "Normalized particulate & trace gas observations."
+        loaded_at_field: ingested_at_utc
+        freshness:
+          warn_after: {count: 60, period: minute}
+          error_after: {count: 180, period: minute}
+      - name: fact_forecast
+        description: "Time-stamped weather forecasts with issue & target timestamps."
+        loaded_at_field: ingested_at_utc
+        freshness:
+          warn_after: {count: 60, period: minute}
+          error_after: {count: 180, period: minute}

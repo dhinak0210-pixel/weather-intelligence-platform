@@ -1,0 +1,9 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definitionProperties/2.0.0/schema.json",
+  "version": "4.0",
+  "datasetReference": {
+    "byConnection": {
+      "connectionString": "Data Source=powerbi://api.powerbi.com/v1.0/myorg/Weather%20and%20Air%20Quality%20Monitor;Initial Catalog=Weather_Air_Quality_Model;Integrated Security=ClaimsToken;semanticModelId=e810929f-777c-4282-8393-b7b7475ef660"
+    }
+  }
+}

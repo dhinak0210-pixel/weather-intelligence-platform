@@ -1,0 +1,5 @@
+date_key,date,year,quarter,month,month_name,year_month,day,day_of_week,day_name,is_weekend
+20261213,2026-12-13,2026,Q4,12,December,2026-12,13,7,Sunday,True
+20261214,2026-12-14,2026,Q4,12,December,2026-12,14,1,Monday,False
+20261215,2026-12-15,2026,Q4,12,December,2026-12,15,2,Tuesday,False
+20261216,2026-12-16,2026,Q4,12,December,2026-12,16,3,Wednesday,False

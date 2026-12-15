@@ -1,0 +1,13 @@
+city,country,region,latitude,longitude,timezone,population_tier
+Coimbatore,India,South Asia,11.0168,76.9558,Asia/Kolkata,tier_2
+Delhi,India,South Asia,28.6139,77.2090,Asia/Kolkata,megacity
+Chennai,India,South Asia,13.0827,80.2707,Asia/Kolkata,metro
+Mumbai,India,South Asia,19.0761,72.8775,Asia/Kolkata,megacity
+Bengaluru,India,South Asia,12.9716,77.5946,Asia/Kolkata,megacity
+London,United Kingdom,Europe,51.5074,-0.1278,Europe/London,megacity
+New York,United States,North America,40.7128,-74.0060,America/New_York,megacity
+Beijing,China,East Asia,39.9075,116.3972,Asia/Shanghai,megacity
+Tokyo,Japan,East Asia,35.6895,139.6917,Asia/Tokyo,megacity
+Dubai,United Arab Emirates,Middle East,25.2048,55.2708,Asia/Dubai,metro
+Lahore,Pakistan,South Asia,31.5497,74.3436,Asia/Karachi,megacity
+Singapore,Singapore,Southeast Asia,1.3521,103.8198,Asia/Singapore,metro
