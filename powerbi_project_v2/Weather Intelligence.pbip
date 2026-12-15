@@ -4,7 +4,7 @@
   "artifacts": [
     {
       "report": {
-        "path": "Weather Intelligence V2.Report"
+        "path": "Weather Intelligence.Report"
       }
     }
   ],

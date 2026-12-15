@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.1.0/schema.json",
   "metadata": {
     "type": "Report",
-    "displayName": "Weather Intelligence V2"
+    "displayName": "Weather Intelligence"
   },
   "config": {
     "version": "2.0",
