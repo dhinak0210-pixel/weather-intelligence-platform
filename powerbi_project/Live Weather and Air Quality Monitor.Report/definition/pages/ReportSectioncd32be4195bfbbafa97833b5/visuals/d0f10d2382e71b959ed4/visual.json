@@ -54,17 +54,22 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "cities"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "cities"
+                        }
+                      },
+                      "Property": "latitude"
                     }
                   },
-                  "Property": "latitude"
+                  "Function": 1
                 }
               },
-              "queryRef": "cities.latitude",
-              "nativeQueryRef": "latitude"
+              "queryRef": "Avg(cities.latitude)",
+              "nativeQueryRef": "Latitude"
             }
           ]
         },
@@ -72,17 +77,22 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "Aggregation": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "cities"
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "cities"
+                        }
+                      },
+                      "Property": "longitude"
                     }
                   },
-                  "Property": "longitude"
+                  "Function": 1
                 }
               },
-              "queryRef": "cities.longitude",
-              "nativeQueryRef": "longitude"
+              "queryRef": "Avg(cities.longitude)",
+              "nativeQueryRef": "Longitude"
             }
           ]
         },
