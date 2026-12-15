@@ -9,3 +9,6 @@ line-length = 120
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]
 ignore = ["B008", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["analytics", "api", "ingestion", "monitoring", "orchestration", "scripts", "storage", "warehouse"]

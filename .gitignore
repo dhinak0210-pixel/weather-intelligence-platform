@@ -17,9 +17,11 @@ __pycache__/
 # Logs & generated runtime storage
 *.log
 data/raw/*.json
-storage/bronze/
-storage/silver/
-storage/gold/
+storage/bronze/**/*.json
+storage/bronze/**/*.parquet
+storage/silver/*.parquet
+storage/gold/*.parquet
+storage/gold/*.json
 storage/archive/
 db/*.db
 db/*.db-journal
