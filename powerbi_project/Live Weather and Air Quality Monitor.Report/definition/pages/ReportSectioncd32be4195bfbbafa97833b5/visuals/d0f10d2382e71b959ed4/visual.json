@@ -10,7 +10,7 @@
     "tabOrder": 6000
   },
   "visual": {
-    "visualType": "azureMap",
+    "visualType": "scatterChart",
     "query": {
       "queryState": {
         "Category": {
@@ -29,6 +29,24 @@
               "queryRef": "cities.city",
               "nativeQueryRef": "city",
               "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cities"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "cities.region",
+              "nativeQueryRef": "region"
             }
           ]
         },
@@ -149,7 +167,7 @@
       }
     },
     "objects": {
-      "bubbleLayer": [
+      "categoryLabels": [
         {
           "properties": {
             "show": {
@@ -159,28 +177,100 @@
                 }
               }
             },
-            "sizeByValue": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F8FAFC'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
                 }
               }
             },
-            "fillColor": {
+            "labelColor": {
               "solid": {
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#EF4444'"
+                      "Value": "'#CBD5E1'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#94A3B8'"
                     }
                   }
                 }
               }
             },
-            "mapTransparency": {
+            "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#94A3B8'"
+                    }
+                  }
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -202,7 +292,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Global Air Quality Map (Bubble Size = Selected Metric)'"
+                  "Value": "'Global Air Quality Geo Plot (Lon / Lat; Bubble Size = Selected Metric)'"
                 }
               }
             },
