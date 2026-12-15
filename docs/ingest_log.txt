@@ -222,3 +222,19 @@
 2026-12-15T13:38:18Z | INFO     | export_powerbi | Exported forecast.csv (1 rows) -> /tmp/pytest-of-dhina/pytest-7/test_24h_metrics_completeness_0/pbi/forecast.csv
 2026-12-15T13:38:18Z | INFO     | export_powerbi | Exported alerts.csv (3 rows) -> /tmp/pytest-of-dhina/pytest-7/test_24h_metrics_completeness_0/pbi/alerts.csv
 2026-12-15T13:38:18Z | INFO     | export_powerbi | Exported ingestion_runs.csv (1 rows) -> /tmp/pytest-of-dhina/pytest-7/test_24h_metrics_completeness_0/pbi/ingestion_runs.csv
+2026-12-15T14:42:55Z | WARNING  | alert_engine | NEW HIGH ALERT | CityFull (India) | HIGH_PM2_5=60.00 (threshold=55.50) at 2026-12-15T12:00:00Z
+2026-12-15T14:42:55Z | WARNING  | alert_engine | NEW LOW ALERT | CityFull (India) | HIGH_PM10=110.00 (threshold=100.00) at 2026-12-15T12:00:00Z
+2026-12-15T14:42:55Z | WARNING  | alert_engine | NEW HIGH ALERT | CityFull (India) | UNHEALTHY_US_AQI=155.00 (threshold=151.00) at 2026-12-15T12:00:00Z
+2026-12-15T14:42:55Z | INFO     | alert_engine | Alert evaluation complete: created=3, updated=0, resolved=0, active_total=3
+2026-12-15T14:42:55Z | INFO     | alert_engine | Alert evaluation complete: created=0, updated=3, resolved=0, active_total=3
+2026-12-15T14:42:55Z | INFO     | alert_engine | RESOLVED ALERT | CityFull (India) | HIGH_PM2_5
+2026-12-15T14:42:55Z | INFO     | alert_engine | RESOLVED ALERT | CityFull (India) | HIGH_PM10
+2026-12-15T14:42:55Z | INFO     | alert_engine | RESOLVED ALERT | CityFull (India) | UNHEALTHY_US_AQI
+2026-12-15T14:42:55Z | INFO     | alert_engine | Alert evaluation complete: created=0, updated=0, resolved=3, active_total=0
+2026-12-15T14:42:55Z | INFO     | export_powerbi | Exported cities.csv (2 rows) -> /tmp/pytest-of-dhina/pytest-8/test_24h_metrics_completeness_0/pbi/cities.csv
+2026-12-15T14:42:55Z | INFO     | export_powerbi | Exported date_dimension.csv (2 rows) -> /tmp/pytest-of-dhina/pytest-8/test_24h_metrics_completeness_0/pbi/date_dimension.csv
+2026-12-15T14:42:55Z | INFO     | export_powerbi | Exported weather_readings.csv (30 rows) -> /tmp/pytest-of-dhina/pytest-8/test_24h_metrics_completeness_0/pbi/weather_readings.csv
+2026-12-15T14:42:55Z | INFO     | export_powerbi | Exported air_quality_readings.csv (25 rows) -> /tmp/pytest-of-dhina/pytest-8/test_24h_metrics_completeness_0/pbi/air_quality_readings.csv
+2026-12-15T14:42:55Z | INFO     | export_powerbi | Exported forecast.csv (1 rows) -> /tmp/pytest-of-dhina/pytest-8/test_24h_metrics_completeness_0/pbi/forecast.csv
+2026-12-15T14:42:55Z | INFO     | export_powerbi | Exported alerts.csv (3 rows) -> /tmp/pytest-of-dhina/pytest-8/test_24h_metrics_completeness_0/pbi/alerts.csv
+2026-12-15T14:42:55Z | INFO     | export_powerbi | Exported ingestion_runs.csv (1 rows) -> /tmp/pytest-of-dhina/pytest-8/test_24h_metrics_completeness_0/pbi/ingestion_runs.csv

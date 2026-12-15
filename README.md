@@ -210,12 +210,15 @@ Implemented inside [`dbt_project/`](dbt_project/):
 
 ---
 
-## 14. Power BI Semantic Model
+## 14. Live Project Links & Power BI Hosting
 
-- **Datasets:** `17` import-ready CSV tables in [`powerbi/datasets/`](powerbi/datasets/).
-- **DAX & Power Query:** `25` documented measures (11 Core KPIs + 14 Advanced DAX + dynamic titles + Field Parameters) in [`powerbi/dax/enterprise_measures.dax`](powerbi/dax/enterprise_measures.dax) and M queries in [`powerbi/power_query/enterprise_queries.m`](powerbi/power_query/enterprise_queries.m).
-- **Model, RLS & 6-Page Report Spec:** Documented in [`powerbi/model/semantic_model.md`](powerbi/model/semantic_model.md), [`powerbi/documentation/measure_dictionary.md`](powerbi/documentation/measure_dictionary.md), and [`powerbi/dashboard_specs/6_page_enterprise_design.md`](powerbi/dashboard_specs/6_page_enterprise_design.md).
-- *Platform Disclosure:* Microsoft Power BI Desktop is Windows-only; no synthetic `.pbix` binary was fabricated on Ubuntu Linux.
+- **GitHub Repository:** https://github.com/dhinak0210-pixel/weather-intelligence-platform
+- **Power BI V2 Report (6 Pages, Fabric Service):** https://app.powerbi.com/groups/6feeb303-6670-4098-b08d-6948eb5ddb4b/reports/1ed28e59-ca54-4111-a8fb-d0a7215dd687
+- **Power BI V1 Report (5 Pages, Fabric Service):** https://app.powerbi.com/groups/6feeb303-6670-4098-b08d-6948eb5ddb4b/reports/7765ad3b-880c-462d-8c2c-5a9a1588b78a
+- **Power BI / Fabric Workspace:** https://app.powerbi.com/groups/6feeb303-6670-4098-b08d-6948eb5ddb4b
+- **Local FastAPI Swagger UI & Health:** `http://localhost:8000/docs` and `http://localhost:8000/health`
+- **Datasets & PBIR Assets:** `14` `v2_*` Delta Lake tables in `weather_air_lakehouse.Lakehouse`, DirectLake semantic model `Weather_Intelligence_V2_Model`, `17` CSV exports in [`powerbi/datasets/`](powerbi/datasets/), [`powerbi/dax/enterprise_measures.dax`](powerbi/dax/enterprise_measures.dax), [`powerbi/power_query/enterprise_queries.m`](powerbi/power_query/enterprise_queries.m), and PBIR project [`powerbi_project_v2/`](powerbi_project_v2/).
+- *Platform Disclosure:* Microsoft Power BI Desktop is Windows-only and headless browser screenshots (`az` prerequisite) could not run on Linux; schema validation (`powerbi-report-author validate`: `0` errors), DirectLake framing, and live `executeQueries` DAX checks passed.
 
 ---
 
@@ -255,7 +258,7 @@ Local image verified (`docker build -t weather-intelligence-platform:local .` in
 
 ## 18. CI/CD
 
-10-stage workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml): Checkout → Python 3.12 setup → Pip install → Ruff lint → Ruff format check → Unit tests → Integration tests → Data Quality tests → Docker build → Bandit security scan → Test artifact upload.
+10-stage workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (verified green on GitHub Actions): Checkout → Python 3.12 setup → Pip install → Ruff lint → Ruff format check → Unit tests → Integration tests → Data Quality tests → Docker build → Bandit security scan → Test artifact upload.
 
 ---
 
